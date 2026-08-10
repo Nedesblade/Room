@@ -160,15 +160,15 @@
   /* the day/night control is a light switch on the wall */
   .mode-toggle {
     position: absolute;
-    left: 90.2%; top: 46%;
-    width: 3.2%;
+    left: 79%; top: 21.5%;
+    width: 3%;
     z-index: 2;
     background: none;
     border: 0;
     padding: 0;
     cursor: pointer;
   }
-  .mode-toggle svg { display: block; width: 100%; height: auto; }
+  .mode-toggle svg { display: block; width: 100%; height: auto; transform: skewY(26.57deg); }
   .mode-toggle .nub { transition: transform 0.2s ease; transform-box: fill-box; transform-origin: 50% 50%; }
   .mode-toggle.on .nub { transform: translateY(38%); }
   .mode-toggle:focus-visible { outline: 2px dashed rgba(236,228,216,0.8); outline-offset: 3px; }
@@ -596,7 +596,7 @@
 
   /* ---- whimsy machinery -------------------------------------------- */
   .pupil { transition: transform 0.12s linear; }
-  #pendant { transform-box: view-box; transform-origin: 50.5px 0; }
+  #pendant { transform-box: view-box; transform-origin: 50px 0; }
   #pendant.swinging { animation: pendswing 3.8s ease-in-out; }
   @keyframes pendswing {
     0% { transform: rotate(0); } 12% { transform: rotate(5.5deg); }
@@ -613,13 +613,13 @@
   .matspot:focus-visible { outline: 2px dashed rgba(236,228,216,0.8); outline-offset: 2px; }
   .bell-toggle {
     position: absolute;
-    left: 90.6%; top: 53.5%;
+    left: 75.2%; top: 24.5%;
     width: 2.2%;
     z-index: 2;
     background: none; border: 0; padding: 0;
     cursor: pointer;
   }
-  .bell-toggle svg { display: block; width: 100%; height: auto; }
+  .bell-toggle svg { display: block; width: 100%; height: auto; transform: skewY(26.57deg); }
   .bell-toggle .slash { display: none; }
   .bell-toggle.muted .slash { display: block; }
   .bell-toggle:focus-visible { outline: 2px dashed rgba(236,228,216,0.8); outline-offset: 3px; }
@@ -710,7 +710,7 @@
     background: none; border: 0; padding: 0;
     cursor: pointer;
   }
-  .index-book svg { display: block; width: 100%; height: auto; }
+  .index-book svg { display: block; width: 100%; height: auto; transform: skewY(26.57deg); }
   .index-book:hover svg, .index-book:focus-visible svg { transform: translateY(-6%); }
   .index-book svg { transition: transform 0.2s ease; }
   .index-book:focus-visible { outline: 2px dashed rgba(236,228,216,0.8); outline-offset: 2px; }
@@ -853,35 +853,37 @@
 const ROOMS = [
   {
     id: 'living-room',
+    /* isometric layout: floor diamond corner (50,30), left corner (14,48),
+       front tip (50,66), right corner (86,48); walls rise 26 above their
+       floor edges. Wall objects sit skewed on the walls; floor objects
+       stand as little block sculptures. */
     spots: [
-      { id: 'mirror',    x: 24.5, y: 42,   box: [19,   36,   11,   11] },
-      { id: 'fireplace', x: 25,   y: 60,   box: [13.5, 50,   22,   16] },
-      { id: 'couch',     x: 16,   y: 73,   box: [5,    64,   25,   18] },
-      { id: 'shelves',   x: 45.5, y: 54,   box: [41,   45,   9,    18] },
-      { id: 'tv',        x: 55.5, y: 59,   box: [50,   53,   12,   13] },
-      { id: 'sideboard', x: 67.5, y: 64,   box: [61,   59,   15,   11] },
-      { id: 'prints',    x: 79,   y: 46,   box: [72,   40,   16,   14] },
-      { id: 'desk',      x: 83.5, y: 70,   box: [74,   61,   15,   19] },
-      { id: 'rug',       x: 38,   y: 79,   box: [28,   68,   46,   17] },
-      /* not everything in the room came with the photo — some objects
-         are drawn in because a project deserved its own thing */
-      { id: 'suitcase',  x: 21.5, y: 74,   box: [16.5, 71.5, 10.5, 11.5], art: 'suitcase' },
+      { id: 'mirror',    x: 23.5, y: 28,   box: [19,   23,   9,    9],  wall: 'left' },
+      { id: 'prints',    x: 35,   y: 20,   box: [30,   14,   10,   11], wall: 'left' },
+      { id: 'fireplace', x: 33,   y: 41,   box: [26,   34,   13,   13] },
+      { id: 'sideboard', x: 24.5, y: 51,   box: [18,   44,   13,   13] },
+      { id: 'couch',     x: 41,   y: 52,   box: [33,   43,   16,   16] },
+      { id: 'shelves',   x: 59,   y: 21,   box: [52,   11,   14,   21], wall: 'right' },
+      { id: 'tv',        x: 69,   y: 44,   box: [61,   35,   17,   15] },
+      { id: 'desk',      x: 67,   y: 58,   box: [60,   51,   15,   13] },
+      { id: 'rug',       x: 48,   y: 60,   box: [40,   54,   17,   10] },
+      { id: 'suitcase',  x: 30,   y: 55,   box: [26,   50.5, 8,    9],  art: 'suitcase' },
     ],
     toys: [
-      { id: 'lamp',     kind: 'lamp',     label: 'the lamp',      x: 50.5, y: 40,   glow: 'pendant' },
-      { id: 'radio',    kind: 'radio',    label: 'the radio',     x: 70,   y: 57 },
-      { id: 'corgi',    kind: 'corgi',    label: 'the dog',       x: 43.5, y: 71,   box: [39, 65, 9, 13] },
-      { id: 'notebook', kind: 'notebook', label: 'the guestbook', x: 56.5, y: 74.5 },
-      { id: 'plane',    kind: 'plane',    label: 'the plane',     x: 63.5, y: 26.5, w: 8 },
+      { id: 'lamp',     kind: 'lamp',     label: 'the lamp',      x: 50,   y: 14,   glow: 'pendant' },
+      { id: 'radio',    kind: 'radio',    label: 'the radio',     x: 24,   y: 46.5 },
+      { id: 'corgi',    kind: 'corgi',    label: 'the dog',       x: 50,   y: 52,   box: [46, 46, 8, 11] },
+      { id: 'notebook', kind: 'notebook', label: 'the guestbook', x: 56,   y: 61.5 },
+      { id: 'plane',    kind: 'plane',    label: 'the plane',     x: 78,   y: 10,   w: 8 },
     ],
-    cat: { x: 12.5, y: 69.5, w: 8 },
-    /* wall slots where visitor notes get pinned, [x, y, tilt-degrees] */
+    cat: { x: 30, y: 43.5, w: 7 },
+    /* corkboard slots on the left wall where visitor notes get pinned */
     paperSlots: [
-      [12, 53, -4], [24.5, 31, 3], [44, 35, -2], [13, 38, 3], [63, 52.5, -3], [76, 36, 2],
+      [36, 20, -4], [41, 17, 3], [38, 26, -2], [34, 23, 3], [43, 23, -3], [41, 29, 2],
     ],
     glows: [
-      { id: 'hearth',  x: 24.5, y: 61, size: 34, flicker: true },
-      { id: 'pendant', x: 50.5, y: 41, size: 30 },
+      { id: 'hearth',  x: 33, y: 40, size: 24, flicker: true },
+      { id: 'pendant', x: 50, y: 32, size: 38 },
     ],
   },
 ];
@@ -897,10 +899,11 @@ const GUESTBOOK = {
 };
 
 /* Page background per time of day, sampled from the photo / its grade. */
+/* the void the diorama floats in: deep navy, deeper at night */
 const SKY = {
-  day:   { top: '#1e2d2f',   bottom: '#2e4145' },
-  dusk:  { top: '#121b1c',  bottom: '#1c282a' },
-  night: { top: '#070a0a', bottom: '#0c1212' },
+  day:   { top: '#2b3148', bottom: '#191d2e' },
+  dusk:  { top: '#20243a', bottom: '#121525' },
+  night: { top: '#12141f', bottom: '#090a12' },
 };
 
 /* Stand-ins so the page is never blank. Replaced once GitHub answers. */
@@ -937,167 +940,157 @@ function timeAgo(iso) {
   return 'updated just now';
 }
 
-/* ---- the drawn room --------------------------------------------------
-   Every object is authored, in the same flat-color/dark-outline style
-   the toy plane and the cat established. ART holds each object's
-   drawing; the scene composes them at their spots, and picking one up
-   holds the very same drawing. */
+/* ---- the drawn room, take three: a little block world ----------------
+   Isometric voxel style, Fields-of-Mistria warm: every object is built
+   from chunky shaded blocks (bright tops, mid left faces, shadowed
+   right faces). ib() lays one block; objects are small stacks of them.
+   Wall pieces are drawn flat and skewed onto their wall by the scene. */
+function ib(x, y, w, d, h, top, left, right, sw = 1.4) {
+  const P = (px, py) => `${px.toFixed(1)},${py.toFixed(1)}`;
+  const A = [x, y], B = [x + w * 10, y + w * 5], C = [x + w * 10 - d * 10, y + w * 5 + d * 5], D = [x - d * 10, y + d * 5];
+  const s = `stroke="#4a3527" stroke-width="${sw}" stroke-linejoin="round"`;
+  return `<polygon points="${P(...D)} ${P(...C)} ${P(C[0], C[1] + h)} ${P(D[0], D[1] + h)}" fill="${left}" ${s}/>` +
+         `<polygon points="${P(...B)} ${P(...C)} ${P(C[0], C[1] + h)} ${P(B[0], B[1] + h)}" fill="${right}" ${s}/>` +
+         `<polygon points="${P(...A)} ${P(...B)} ${P(...C)} ${P(...D)}" fill="${top}" ${s}/>`;
+}
+/* a little cube-cluster plant in a terracotta pot */
+function plantCubes(x, y, s = 1) {
+  return ib(x, y + 14 * s, 1.4 * s, 1.4 * s, 9 * s, '#d8905e', '#b05c42', '#96482f') +
+         ib(x - 4 * s, y + 2 * s, 1.5 * s, 1.5 * s, 9 * s, '#8fae72', '#6f8f55', '#587343') +
+         ib(x + 7 * s, y, 1.6 * s, 1.6 * s, 10 * s, '#9fbe80', '#7fa063', '#65824d') +
+         ib(x + 1 * s, y - 6 * s, 1.5 * s, 1.5 * s, 9 * s, '#aece8e', '#8fae72', '#71905b');
+}
+const WOOD = ['#c08a48', '#9d6b32', '#7f5426'];
+const DWOOD = ['#a06e36', '#7f5426', '#66421e'];
+const BLUE = ['#b3cfe0', '#8fb0c8', '#7092ab'];
+
 const ART = {
-  mirror: { vb: '0 0 110 110', inner: `
-    <circle cx="55" cy="55" r="50" fill="#d9b87c" stroke="#3a3230" stroke-width="2.5"/>
-    <circle cx="55" cy="55" r="42" fill="#aebfc4" stroke="#3a3230" stroke-width="1.6"/>
-    <path d="M32 68 L64 30 M42 78 L76 38" stroke="#e6efef" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+  mirror: { wall: 'left', vb: '0 0 110 110', inner: `
+    <circle cx="55" cy="55" r="48" fill="#c08a48" stroke="#4a3527" stroke-width="3"/>
+    <circle cx="55" cy="55" r="38" fill="#b8d0d4" stroke="#4a3527" stroke-width="2"/>
+    <path d="M34 66 L64 30 M44 76 L74 40" stroke="#e6f2f2" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
   ` },
-  fireplace: { vb: '0 0 220 160', inner: `
-    <g class="swayleaf"><path d="M56 44 C46 28 48 12 60 4 C64 18 64 32 60 44 Z" fill="#5b7267" stroke="#3a3230" stroke-width="1.6"/></g>
-    <g class="swayleaf s2"><path d="M66 44 C70 26 80 14 94 12 C90 26 80 38 70 45 Z" fill="#6d8474" stroke="#3a3230" stroke-width="1.6"/></g>
-    <g class="swayleaf s3"><path d="M50 45 C40 36 34 26 34 14 C46 20 52 32 54 44 Z" fill="#4d6357" stroke="#3a3230" stroke-width="1.6"/></g>
-    <path d="M46 44 h28 l-3 14 h-22 Z" fill="#a05c3e" stroke="#3a3230" stroke-width="1.8"/>
-    <rect x="150" y="30" width="7" height="26" rx="2" fill="#e8d9b8" stroke="#3a3230" stroke-width="1.5"/>
-    <ellipse cx="153.5" cy="28" rx="2.4" ry="4" fill="#ffb054" stroke="#3a3230" stroke-width="1"/>
-    <rect x="0" y="56" width="220" height="14" rx="3" fill="#c9917a" stroke="#3a3230" stroke-width="2"/>
-    <rect x="8" y="70" width="204" height="90" fill="#b0453a" stroke="#3a3230" stroke-width="2"/>
-    <g stroke="#8a3129" stroke-width="1.2" opacity="0.8">
-      <line x1="8" y1="88" x2="212" y2="88"/><line x1="8" y1="106" x2="212" y2="106"/>
-      <line x1="8" y1="124" x2="212" y2="124"/><line x1="8" y1="142" x2="212" y2="142"/>
-      <line x1="40" y1="70" x2="40" y2="88"/><line x1="80" y1="88" x2="80" y2="106"/>
-      <line x1="60" y1="106" x2="60" y2="124"/><line x1="180" y1="70" x2="180" y2="88"/>
-      <line x1="160" y1="106" x2="160" y2="124"/><line x1="190" y1="124" x2="190" y2="142"/>
-    </g>
-    <path d="M62 160 v-58 a48 42 0 0 1 96 0 v58 Z" fill="#241a14" stroke="#3a3230" stroke-width="2"/>
-    <g class="flame"><path d="M110 152 C96 138 100 122 110 112 C112 124 118 126 120 118 C128 128 126 144 110 152 Z" fill="#ff8c42"/></g>
-    <g class="flame f2"><path d="M96 152 C88 144 90 132 97 126 C99 134 103 136 104 131 C109 138 106 148 96 152 Z" fill="#ffb054"/></g>
-    <g class="flame f3"><path d="M124 152 C118 146 118 136 124 130 C125 137 129 138 130 134 C134 141 132 148 124 152 Z" fill="#ffd27a"/></g>
-    <rect x="84" y="150" width="52" height="7" rx="3.5" fill="#6d3824" stroke="#3a3230" stroke-width="1.5" transform="rotate(-4 110 154)"/>
-    <rect x="88" y="152" width="46" height="7" rx="3.5" fill="#57301f" stroke="#3a3230" stroke-width="1.5" transform="rotate(3 111 156)"/>
+  prints: { wall: 'left', vb: '0 0 150 140', inner: `
+    <rect x="8" y="8" width="80" height="96" fill="#c08a48" stroke="#4a3527" stroke-width="3"/>
+    <rect x="17" y="17" width="62" height="78" fill="#e8b271" stroke="#4a3527" stroke-width="1.8"/>
+    <circle cx="48" cy="44" r="12" fill="#f2d38a" stroke="#4a3527" stroke-width="1.4"/>
+    <path d="M17 72 q16 -14 32 -3 q17 11 30 -6 v32 h-62 Z" fill="#a06e5a" stroke="#4a3527" stroke-width="1.4"/>
+    <rect x="100" y="28" width="42" height="56" fill="#c08a48" stroke="#4a3527" stroke-width="2.6"/>
+    <rect x="107" y="35" width="28" height="42" fill="#6fa08c" stroke="#4a3527" stroke-width="1.5"/>
+    <path d="M107 64 l9 -12 l7 8 l5 -7 l7 11 v13 h-28 Z" fill="#4d7a68" stroke="#4a3527" stroke-width="1.3"/>
   ` },
-  couch: { vb: '0 0 250 180', inner: `
-    <rect x="12" y="30" width="185" height="75" rx="18" fill="#b0453a" stroke="#3a3230" stroke-width="2.4"/>
-    <rect x="176" y="55" width="62" height="95" rx="16" fill="#a03c30" stroke="#3a3230" stroke-width="2.4"/>
-    <rect x="10" y="92" width="185" height="62" rx="13" fill="#b95043" stroke="#3a3230" stroke-width="2.4"/>
-    <rect x="22" y="45" width="76" height="52" rx="12" fill="#c25845" stroke="#3a3230" stroke-width="1.8"/>
-    <rect x="102" y="45" width="76" height="52" rx="12" fill="#c25845" stroke="#3a3230" stroke-width="1.8"/>
-    <g stroke="#8a3129" stroke-width="0.9" opacity="0.6">
-      <path d="M30 55 l60 34 M50 50 l60 38 M74 48 l40 26 M110 55 l60 34 M130 50 l44 30"/>
-      <path d="M90 55 l-60 34 M110 50 l-60 38 M150 52 l-44 28 M170 55 l-56 36"/>
-    </g>
-    <rect x="24" y="152" width="9" height="20" fill="#7d5b3a" stroke="#3a3230" stroke-width="1.5"/>
-    <rect x="150" y="152" width="9" height="20" fill="#7d5b3a" stroke="#3a3230" stroke-width="1.5"/>
-    <rect x="210" y="148" width="9" height="24" fill="#7d5b3a" stroke="#3a3230" stroke-width="1.5"/>
-  ` },
-  shelves: { vb: '0 0 90 180', inner: `
-    <rect x="0" y="52" width="90" height="7" fill="#a67c52" stroke="#3a3230" stroke-width="1.8"/>
-    <rect x="0" y="120" width="90" height="7" fill="#a67c52" stroke="#3a3230" stroke-width="1.8"/>
-    <g stroke="#3a3230" stroke-width="1.4">
-      <rect x="6"  y="20" width="9"  height="32" fill="#b0453a"/>
-      <rect x="16" y="26" width="8"  height="26" fill="#5b7267"/>
-      <rect x="25" y="16" width="10" height="36" fill="#e8c46a"/>
-      <rect x="36" y="24" width="7"  height="28" fill="#7c8781"/>
-      <rect id="leanbook" x="44" y="20" width="9"  height="32" fill="#8a4a32" transform="rotate(7 48 52)"/>
-      <ellipse cx="72" cy="44" rx="10" ry="8" fill="#5b7267"/>
-      <rect x="66" y="46" width="12" height="7" fill="#a05c3e"/>
-      <rect x="8"  y="92" width="10" height="28" fill="#6d8474"/>
-      <rect x="19" y="86" width="8"  height="34" fill="#b95043"/>
-      <rect x="28" y="94" width="9"  height="26" fill="#d9b87c"/>
-      <rect x="38" y="88" width="8"  height="32" fill="#43362a"/>
-      <rect x="47" y="96" width="24" height="24" fill="#e8d9b8"/>
-      <line x1="47" y1="108" x2="71" y2="108"/>
+  shelves: { wall: 'right', vb: '0 0 140 210', inner: `
+    <rect x="4" y="4" width="132" height="202" fill="#9d6b32" stroke="#4a3527" stroke-width="4"/>
+    <rect x="14" y="14" width="112" height="182" fill="#7f5426" stroke="#4a3527" stroke-width="2"/>
+    <rect x="14" y="70" width="112" height="8" fill="#c08a48" stroke="#4a3527" stroke-width="1.8"/>
+    <rect x="14" y="132" width="112" height="8" fill="#c08a48" stroke="#4a3527" stroke-width="1.8"/>
+    <g stroke="#4a3527" stroke-width="1.6">
+      <rect x="20" y="30" width="12" height="40" fill="#c96a55"/>
+      <rect x="33" y="36" width="10" height="34" fill="#6fa08c"/>
+      <rect x="44" y="26" width="13" height="44" fill="#f2d38a"/>
+      <rect x="58" y="34" width="10" height="36" fill="#d98a80"/>
+      <rect id="leanbook" x="70" y="30" width="12" height="40" fill="#8a5a6e" transform="rotate(7 76 70)"/>
+      <ellipse cx="103" cy="58" rx="13" ry="11" fill="#8fae72"/>
+      <rect x="94" y="60" width="18" height="10" fill="#d8905e"/>
+      <rect x="20" y="92" width="13" height="40" fill="#7092ab"/>
+      <rect x="35" y="98" width="10" height="34" fill="#e8b271"/>
+      <rect x="46" y="88" width="12" height="44" fill="#587343"/>
+      <rect x="62" y="104" width="26" height="28" fill="#eadfc8"/>
+      <line x1="62" y1="118" x2="88" y2="118"/>
+      <rect x="94" y="96" width="22" height="36" fill="#c96a55"/>
+      <rect x="99" y="104" width="12" height="6" fill="#f2d38a"/>
+      <rect x="22" y="150" width="30" height="30" fill="#b8874f"/>
+      <rect x="58" y="156" width="14" height="24" fill="#6fa08c"/>
+      <rect x="74" y="150" width="12" height="30" fill="#d98a80"/>
+      <ellipse cx="104" cy="172" rx="12" ry="9" fill="#9fbe80"/>
     </g>
   ` },
-  tv: { vb: '0 0 120 130', inner: `
-    <path d="M28 22 q18 -12 60 -2" fill="none" stroke="#3a3230" stroke-width="2"/>
-    <path d="M40 30 h40 l6 -14" fill="none" stroke="#3a3230" stroke-width="1.6"/>
-    <path d="M30 26 q30 -14 62 0 l-4 8 h-54 Z" fill="#e8d9b8" stroke="#3a3230" stroke-width="1.8"/>
-    <rect x="12" y="32" width="96" height="74" rx="16" fill="#6d5b47" stroke="#3a3230" stroke-width="2.4"/>
-    <rect x="24" y="42" width="66" height="54" rx="10" fill="#2b2b26" stroke="#3a3230" stroke-width="1.6"/>
-    <rect x="27" y="45" width="60" height="48" rx="8" fill="#9aa39b" opacity="0.55" class="static-shimmer"/>
-    <g fill="#e6efef" opacity="0.5"><circle cx="40" cy="55" r="1"/><circle cx="60" cy="70" r="1"/><circle cx="75" cy="52" r="1"/><circle cx="50" cy="84" r="1"/><circle cx="68" cy="88" r="1"/></g>
-    <circle cx="99" cy="52" r="4" fill="#d9b87c" stroke="#3a3230" stroke-width="1.4"/>
-    <circle cx="99" cy="66" r="4" fill="#d9b87c" stroke="#3a3230" stroke-width="1.4"/>
-    <line x1="30" y1="106" x2="22" y2="126" stroke="#3a3230" stroke-width="2.6"/>
-    <line x1="90" y1="106" x2="98" y2="126" stroke="#3a3230" stroke-width="2.6"/>
-  ` },
-  sideboard: { vb: '0 0 150 110', inner: `
-    <rect x="30" y="2" width="20" height="12" fill="#5b7267" stroke="#3a3230" stroke-width="1.4"/>
-    <rect x="27" y="6" width="20" height="10" fill="#d9b87c" stroke="#3a3230" stroke-width="1.4" transform="rotate(-5 37 11)"/>
-    <rect x="5" y="16" width="140" height="68" rx="5" fill="#b0453a" stroke="#3a3230" stroke-width="2.4"/>
-    <rect x="13" y="24" width="52" height="15" rx="2" fill="#b95043" stroke="#3a3230" stroke-width="1.5"/>
-    <rect x="13" y="43" width="52" height="15" rx="2" fill="#b95043" stroke="#3a3230" stroke-width="1.5"/>
-    <rect x="13" y="62" width="52" height="15" rx="2" fill="#b95043" stroke="#3a3230" stroke-width="1.5"/>
-    <circle cx="39" cy="31.5" r="2.4" fill="#e8c46a" stroke="#3a3230" stroke-width="1"/>
-    <circle cx="39" cy="50.5" r="2.4" fill="#e8c46a" stroke="#3a3230" stroke-width="1"/>
-    <circle cx="39" cy="69.5" r="2.4" fill="#e8c46a" stroke="#3a3230" stroke-width="1"/>
-    <rect x="74" y="24" width="62" height="53" rx="2" fill="#a83e33" stroke="#3a3230" stroke-width="1.5"/>
-    <line x1="80" y1="38" x2="80" y2="62" stroke="#e8c46a" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="16" y1="84" x2="10" y2="108" stroke="#3a3230" stroke-width="2.6"/>
-    <line x1="134" y1="84" x2="140" y2="108" stroke="#3a3230" stroke-width="2.6"/>
-  ` },
-  prints: { vb: '0 0 160 140', inner: `
-    <rect x="8" y="8" width="88" height="100" fill="#d9b87c" stroke="#3a3230" stroke-width="2.4"/>
-    <rect x="16" y="16" width="72" height="84" fill="#d98a5c" stroke="#3a3230" stroke-width="1.5"/>
-    <circle cx="52" cy="46" r="13" fill="#ffd27a" stroke="#3a3230" stroke-width="1.2"/>
-    <path d="M16 76 q18 -16 36 -4 q20 12 36 -6 v34 h-72 Z" fill="#8a5a4a" stroke="#3a3230" stroke-width="1.2"/>
-    <path d="M16 88 q22 -10 40 0 q18 9 32 2 v10 h-72 Z" fill="#6d4438" stroke="#3a3230" stroke-width="1.2"/>
-    <rect x="108" y="30" width="44" height="58" fill="#d9b87c" stroke="#3a3230" stroke-width="2"/>
-    <rect x="114" y="36" width="32" height="46" fill="#5b7267" stroke="#3a3230" stroke-width="1.3"/>
-    <path d="M114 70 l10 -14 l8 9 l6 -8 l8 12 v13 h-32 Z" fill="#3f5b4a" stroke="#3a3230" stroke-width="1.2"/>
-    <circle cx="138" cy="46" r="4.5" fill="#e8d9b8" stroke="#3a3230" stroke-width="1"/>
-  ` },
-  desk: { vb: '0 0 150 190', inner: `
-    <rect x="14" y="8" width="66" height="6" fill="#a67c52" stroke="#3a3230" stroke-width="1.6"/>
-    <rect x="22" y="-6" width="16" height="14" fill="#8a5a2e" stroke="#3a3230" stroke-width="1.4"/>
-    <rect x="46" y="-2" width="12" height="10" fill="#5b7267" stroke="#3a3230" stroke-width="1.4"/>
-    <rect x="30" y="52" width="44" height="34" rx="4" fill="#43362a" stroke="#3a3230" stroke-width="2"/>
-    <rect x="34" y="56" width="36" height="26" rx="2" fill="#1d2620"/>
-    <rect x="37" y="60" width="14" height="2.4" fill="#9dc98a"/>
-    <rect x="37" y="65" width="20" height="2.4" fill="#9dc98a" opacity="0.7"/>
-    <rect x="58" y="65" width="3" height="2.4" fill="#9dc98a" class="cursorblink"/>
-    <path d="M46 86 h12 l3 8 h-18 Z" fill="#43362a" stroke="#3a3230" stroke-width="1.5"/>
-    <rect x="86" y="82" width="12" height="12" rx="2" fill="#e8c46a" stroke="#3a3230" stroke-width="1.4"/>
-    <path d="M98 85 q6 1 0 7" fill="none" stroke="#3a3230" stroke-width="1.4"/>
-    <rect x="8" y="94" width="132" height="10" rx="3" fill="#a67c52" stroke="#3a3230" stroke-width="2.2"/>
-    <line x1="18" y1="104" x2="14" y2="150" stroke="#3a3230" stroke-width="2.6"/>
-    <line x1="128" y1="104" x2="134" y2="150" stroke="#3a3230" stroke-width="2.6"/>
-    <rect x="62" y="112" width="46" height="12" rx="6" fill="#c25845" stroke="#3a3230" stroke-width="2"/>
-    <path d="M100 112 q14 -26 -8 -34 l-6 4 q16 8 4 28" fill="#c25845" stroke="#3a3230" stroke-width="2"/>
-    <path d="M84 124 q-4 26 -13 42 M84 124 q6 26 15 42 M68 168 q17 -7 34 0" fill="none" stroke="#c9c2ae" stroke-width="2.6" stroke-linecap="round"/>
-    <circle cx="69" cy="170" r="3.4" fill="#3a3230"/>
-    <circle cx="101" cy="170" r="3.4" fill="#3a3230"/>
-  ` },
-  rug: { vb: '0 0 460 170', inner: `
-    <ellipse cx="230" cy="92" rx="222" ry="66" fill="#b0453a" stroke="#3a3230" stroke-width="2.6"/>
-    <ellipse cx="230" cy="92" rx="180" ry="52" fill="none" stroke="#c25845" stroke-width="9"/>
-    <ellipse cx="230" cy="92" rx="132" ry="37" fill="none" stroke="#a03c30" stroke-width="9"/>
-    <ellipse cx="230" cy="92" rx="84" ry="23" fill="none" stroke="#c25845" stroke-width="8"/>
-    <ellipse cx="230" cy="92" rx="38" ry="10" fill="#d98a5c" stroke="#3a3230" stroke-width="1.6"/>
-    <g stroke="#8a3129" stroke-width="1.6" opacity="0.85">
-      <line x1="6"  y1="80" x2="-4"  y2="76"/><line x1="4" y1="94" x2="-7" y2="94"/><line x1="8" y1="108" x2="-2" y2="112"/>
-      <line x1="452" y1="80" x2="462" y2="76"/><line x1="455" y1="94" x2="466" y2="94"/><line x1="450" y1="108" x2="460" y2="112"/>
+  fireplace: { vb: '0 0 170 150', inner: `
+    ${ib(88, 24, 6.8, 5.8, 8, '#d8a672', '#b8874f', '#9d6b32')}
+    ${plantCubes(96, 2, 0.9)}
+    ${ib(86, 32, 6, 5, 56, '#d0806a', '#b05c48', '#96483a')}
+    <polygon points="46,76 78,92 78,132 46,116" fill="#2c1f16" stroke="#4a3527" stroke-width="2"/>
+    <g class="flame"><path d="M62 122 C52 112 55 100 62 93 C63 102 68 103 69 97 C75 105 72 116 62 122 Z" fill="#ff9d54"/></g>
+    <g class="flame f2"><path d="M55 124 C50 118 51 110 56 106 C57 112 60 113 60 109 C64 114 61 121 55 124 Z" fill="#ffc072"/></g>
+    <g class="flame f3"><path d="M70 121 C66 117 66 110 70 106 C70 111 73 112 74 109 C76 114 74 118 70 121 Z" fill="#ffe09a"/></g>
+    <g stroke="#8a3a30" stroke-width="1" opacity="0.7">
+      <line x1="30" y1="52" x2="86" y2="80"/><line x1="30" y1="68" x2="86" y2="96"/>
+      <line x1="30" y1="84" x2="86" y2="112"/><line x1="86" y1="66" x2="146" y2="36"/>
+      <line x1="86" y1="82" x2="146" y2="52"/><line x1="86" y1="98" x2="146" y2="68"/>
     </g>
   ` },
-  suitcase: { vb: '0 0 100 78', inner: `
-    <ellipse cx="50" cy="70" rx="36" ry="5" fill="#000" opacity="0.28"/>
-    <g transform="rotate(-4 50 42)">
-      <rect x="14" y="16" width="72" height="52" rx="6" fill="#8a4a32" stroke="#57301f" stroke-width="1.6"/>
-      <rect x="14" y="17.4" width="72" height="52" rx="6" fill="none" stroke="#a05c3e" stroke-width="0.7" stroke-dasharray="2 2.4" opacity="0.8"/>
-      <path d="M40 16 v-5 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 v5" fill="none" stroke="#d99a5c" stroke-width="3.4" stroke-linecap="round"/>
-      <line x1="14" y1="38" x2="86" y2="38" stroke="#57301f" stroke-width="1.6"/>
-      <rect x="27" y="16" width="6" height="52" fill="#6d3824" stroke="#57301f" stroke-width="0.8"/>
-      <rect x="67" y="16" width="6" height="52" fill="#6d3824" stroke="#57301f" stroke-width="0.8"/>
-      <rect x="26" y="35" width="8" height="6.5" rx="1.2" fill="#d99a5c" stroke="#8a5a2e" stroke-width="0.8"/>
-      <rect x="66" y="35" width="8" height="6.5" rx="1.2" fill="#d99a5c" stroke="#8a5a2e" stroke-width="0.8"/>
-      <g transform="rotate(8 52 54)">
-        <circle cx="52" cy="54" r="8.5" fill="#ece4d8" stroke="#b3402e" stroke-width="1.6"/>
-        <text x="52" y="56.4" text-anchor="middle" font-size="4.6" font-weight="bold" font-family="Spline Sans Mono, monospace" fill="#b3402e">ITALIA</text>
-      </g>
-      <g transform="rotate(-10 76 25)">
-        <rect x="70" y="20" width="13" height="9" fill="#9db7a5" stroke="#ece4d8" stroke-width="1.2" stroke-dasharray="1.4 1"/>
-        <path d="M72 27 l3.5 -3.5 l2.5 2 l3 -3.5" fill="none" stroke="#3f5b4a" stroke-width="1"/>
-      </g>
-      <g transform="rotate(6 36 60)">
-        <path d="M30 57 h11 l-3 3 l3 3 h-11 z" fill="#e8c46a" stroke="#8a5a2e" stroke-width="0.8"/>
-      </g>
+  sideboard: { vb: '0 0 150 125', inner: `
+    ${ib(58, 20, 1.8, 1.4, 6, '#c96a55', '#a84f3f', '#8a3f33')}
+    ${ib(62, 14, 1.6, 1.2, 6, '#6fa08c', '#578472', '#456a5b')}
+    ${ib(76, 26, 6, 4.6, 36, '#d8a672', '#b8874f', '#9d6b32')}
+    <g stroke="#7f5426" stroke-width="1.6">
+      <line x1="32" y1="62" x2="76" y2="84"/>
+      <line x1="32" y1="74" x2="76" y2="96"/>
     </g>
+    <circle cx="52" cy="66" r="2.6" fill="#f2d38a" stroke="#4a3527" stroke-width="1.2"/>
+    <circle cx="52" cy="78" r="2.6" fill="#f2d38a" stroke="#4a3527" stroke-width="1.2"/>
+    <line x1="94" y1="70" x2="128" y2="53" stroke="#f2d38a" stroke-width="3" stroke-linecap="round"/>
+  ` },
+  couch: { vb: '0 0 180 170', inner: `
+    ${ib(90, 42, 7, 1.5, 44, '#8fb0c8', '#7092ab', '#5a7a93')}
+    ${ib(90, 42, 1.5, 6, 44, '#9cbcd4', '#7d9db6', '#638099')}
+    ${ib(90, 74, 7, 6, 26, '#c08a48', '#9d6b32', '#7f5426')}
+    ${ib(91, 68, 5.6, 4.8, 11, '#c2d8e8', '#a3c2d8', '#8aabc4')}
+    <g stroke="#4a3527" stroke-width="1.6">
+      <rect x="84" y="84" width="8" height="12" rx="2" fill="#5a4a6e"/>
+      <rect x="98" y="84" width="8" height="12" rx="2" fill="#5a4a6e"/>
+      <rect x="82" y="93" width="11" height="6" rx="2" fill="#6b4a2e"/>
+      <rect x="97" y="93" width="11" height="6" rx="2" fill="#6b4a2e"/>
+      <rect x="80" y="62" width="30" height="25" rx="4" fill="#c9584a"/>
+      <rect x="80" y="68" width="30" height="4" fill="#eadfc8" stroke="none"/>
+      <rect x="80" y="77" width="30" height="4" fill="#eadfc8" stroke="none"/>
+      <rect x="84" y="42" width="22" height="20" rx="4" fill="#e8c49a"/>
+      <path d="M84 48 q0 -8 11 -8 q11 0 11 8 l0 -1 q-4 -4 -8 -1 q-7 -3 -14 1 Z" fill="#57402a" stroke="none"/>
+      <rect x="83" y="40" width="24" height="7" rx="3" fill="#57402a" stroke="none"/>
+    </g>
+    <circle cx="90.5" cy="52" r="1.7" fill="#3a2c22"/><circle cx="99.5" cy="52" r="1.7" fill="#3a2c22"/>
+    <path d="M92 57 q3 2.4 6 0" fill="none" stroke="#3a2c22" stroke-width="1.4" stroke-linecap="round"/>
+  ` },
+  tv: { vb: '0 0 180 155', inner: `
+    ${ib(88, 62, 8, 5, 28, '#d8a672', '#b8874f', '#9d6b32')}
+    <g stroke="#7f5426" stroke-width="1.4"><line x1="38" y1="94" x2="88" y2="119"/><line x1="63" y1="81" x2="63" y2="106"/></g>
+    ${ib(94, 20, 5.4, 3.6, 36, '#6b625a', '#544d46', '#423c37')}
+    <polygon points="60,49 94,66 94,98 60,81" fill="#5cc2d8" stroke="#4a3527" stroke-width="2"/>
+    <polygon points="64,55 90,68 90,80 64,67" fill="#a3e8f2" opacity="0.5" class="static-shimmer"/>
+    <circle cx="77" cy="76" r="4" fill="#2e6f8f" opacity="0.8"/>
+    <line x1="112" y1="18" x2="126" y2="2" stroke="#4a3527" stroke-width="2" stroke-linecap="round"/>
+    <line x1="112" y1="18" x2="100" y2="4" stroke="#4a3527" stroke-width="2" stroke-linecap="round"/>
+  ` },
+  desk: { vb: '0 0 170 150', inner: `
+    ${ib(84, 30, 4.4, 3, 26, '#6b625a', '#544d46', '#423c37')}
+    ${ib(84, 56, 7.5, 5.5, 10, '#d8a672', '#b8874f', '#9d6b32')}
+    ${ib(88, 92, 1.1, 1.1, 26, '#9d6b32', '#7f5426', '#66421e')}
+    ${ib(146, 62, 1.1, 1.1, 26, '#9d6b32', '#7f5426', '#66421e')}
+    ${ib(36, 68, 1.1, 1.1, 26, '#9d6b32', '#7f5426', '#66421e')}
+    <polygon points="54,45 84,60 84,80 54,65" fill="#1d2620" stroke="#4a3527" stroke-width="1.6"/>
+    <polygon points="58,51 76,60 76,64 58,55" fill="#9dc98a"/>
+    <polygon points="58,58 68,63 68,66 58,61" fill="#9dc98a" opacity="0.7"/>
+    <polygon class="cursorblink" points="70,64 74,66 74,69 70,67" fill="#9dc98a"/>
+    ${ib(116, 54, 1.7, 1.5, 7, '#f2d38a', '#dab86a', '#c2a052')}
+  ` },
+  rug: { vb: '0 0 190 115', inner: `
+    <polygon points="95,18 178,60 95,102 12,60" fill="#8fb0c8" stroke="#4a3527" stroke-width="2.6"/>
+    <polygon points="95,30 154,60 95,90 36,60" fill="#b3cfe0" stroke="#7092ab" stroke-width="2"/>
+    <polygon points="95,44 126,60 95,76 64,60" fill="#c2d8e8" stroke="#7092ab" stroke-width="1.6"/>
+    <g stroke="#638099" stroke-width="1.6"><line x1="20" y1="56" x2="12" y2="52"/><line x1="16" y1="62" x2="7" y2="62"/><line x1="170" y1="56" x2="178" y2="52"/><line x1="174" y1="62" x2="183" y2="62"/></g>
+  ` },
+  suitcase: { vb: '0 0 115 105', inner: `
+    <ellipse cx="55" cy="92" rx="34" ry="6" fill="#000" opacity="0.25"/>
+    ${ib(56, 26, 4.6, 2.8, 34, '#b8764a', '#96562f', '#7a4525')}
+    <polygon points="40,44 56,52 56,86 40,78" fill="none" stroke="#66421e" stroke-width="2.4"/>
+    <polygon points="70,52 88,43 88,77 70,86" fill="none" stroke="#66421e" stroke-width="0"/>
+    <line x1="28" y1="46" x2="102" y2="46" stroke="#66421e" stroke-width="0"/>
+    <path d="M52 24 v-5 a4 4 0 0 1 4 -4 h6 a4 4 0 0 1 4 4 v3" fill="none" stroke="#e8b271" stroke-width="3.2" stroke-linecap="round"/>
+    <g transform="rotate(-6 46 66)">
+      <circle cx="46" cy="66" r="8" fill="#eadfc8" stroke="#c9584a" stroke-width="1.6"/>
+      <text x="46" y="68.4" text-anchor="middle" font-size="4.4" font-weight="bold" font-family="Spline Sans Mono, monospace" fill="#c9584a">ITALIA</text>
+    </g>
+    <rect x="74" y="52" width="12" height="8" fill="#9db7a5" stroke="#eadfc8" stroke-width="1.2" stroke-dasharray="1.4 1" transform="rotate(14 80 56)"/>
   ` },
 };
 
@@ -1107,79 +1100,119 @@ const SCENE_ORDER = ['mirror', 'prints', 'shelves', 'fireplace', 'tv', 'sideboar
 function buildScene() {
   const scene = document.getElementById('scene');
   if (!scene) return;
+
+  /* floor tiles: a warm checker laid diamond by diamond */
+  const TILES = ['#e0a56e', '#c97f52', '#eec292', '#b05c42', '#d8905e', '#e8b98a'];
+  const C = [50, 30], A = [-3.6, 1.8], B = [3.6, 1.8], N = 10;
+  let tiles = '';
+  for (let i = 0; i < N; i++) {
+    for (let j = 0; j < N; j++) {
+      const p = (di, dj) => `${(C[0] + (i + di) * A[0] + (j + dj) * B[0]).toFixed(2)},${(C[1] + (i + di) * A[1] + (j + dj) * B[1]).toFixed(2)}`;
+      const col = TILES[(i * 3 + j * 7 + ((i * i + j) % 5)) % TILES.length];
+      tiles += `<polygon points="${p(0,0)} ${p(0,1)} ${p(1,1)} ${p(1,0)}" fill="${col}" stroke="#a5714a" stroke-width="0.07"/>`;
+    }
+  }
+
   const shell = `
     <defs>
-      <linearGradient id="wallg" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#95a29b"/><stop offset="1" stop-color="#7d8a83"/>
-      </linearGradient>
-      <linearGradient id="floorg" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#b28a5c"/><stop offset="1" stop-color="#8d6842"/>
-      </linearGradient>
-      <radialGradient id="wallspot" cx="0.5" cy="0.3" r="0.85">
-        <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
-        <stop offset="1" stop-color="#000000" stop-opacity="0.18"/>
+      <radialGradient id="poolglow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#ffd9a0" stop-opacity="0.28"/>
+        <stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/>
       </radialGradient>
+      <linearGradient id="reflfade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3a4258" stop-opacity="0.5"/>
+        <stop offset="1" stop-color="#3a4258" stop-opacity="0"/>
+      </linearGradient>
     </defs>
-    <rect x="0" y="0" width="100" height="63" fill="url(#wallg)"/>
-    <rect x="0" y="63" width="100" height="37" fill="url(#floorg)"/>
-    <g stroke="#7d5b3a" stroke-width="0.14" opacity="0.45">
-      <line x1="0" y1="69" x2="100" y2="69"/><line x1="0" y1="76" x2="100" y2="76"/>
-      <line x1="0" y1="84" x2="100" y2="84"/><line x1="0" y1="93" x2="100" y2="93"/>
-      <line x1="14" y1="63" x2="14" y2="69"/><line x1="52" y1="63" x2="52" y2="69"/><line x1="86" y1="63" x2="86" y2="69"/>
-      <line x1="30" y1="69" x2="30" y2="76"/><line x1="68" y1="69" x2="68" y2="76"/>
-      <line x1="10" y1="76" x2="10" y2="84"/><line x1="46" y1="76" x2="46" y2="84"/><line x1="80" y1="76" x2="80" y2="84"/>
-      <line x1="26" y1="84" x2="26" y2="93"/><line x1="62" y1="84" x2="62" y2="93"/><line x1="92" y1="84" x2="92" y2="93"/>
+
+    <!-- reflection in the void beneath the diorama -->
+    <polygon points="14,48 50,66 86,48 50,84" fill="url(#reflfade)" transform="translate(0,24)"/>
+    <ellipse cx="50" cy="90" rx="40" ry="6" fill="#0c101c" opacity="0.55"/>
+
+    <!-- wall slabs: outer edges first, then faces -->
+    <polygon points="14,22 14,48 12,47 12,21" fill="#efe6d0" stroke="#4a3527" stroke-width="0.3"/>
+    <polygon points="86,22 86,48 88,47 88,21" fill="#cfc4ab" stroke="#4a3527" stroke-width="0.3"/>
+    <polygon points="50,4 14,22 12,21 48,3" fill="#f4ecd8" stroke="#4a3527" stroke-width="0.25"/>
+    <polygon points="50,4 86,22 88,21 52,3" fill="#e0d5bc" stroke="#4a3527" stroke-width="0.25"/>
+    <polygon points="50,4 50,30 14,48 14,22" fill="#e3cfae" stroke="#4a3527" stroke-width="0.35"/>
+    <polygon points="50,4 50,30 86,48 86,22" fill="#f2e2c2" stroke="#4a3527" stroke-width="0.35"/>
+    <!-- baseboards along the floor line -->
+    <polygon points="50,28.6 50,30 14,48 14,46.6" fill="#c9a878" stroke="#4a3527" stroke-width="0.2"/>
+    <polygon points="50,28.6 50,30 86,48 86,46.6" fill="#d8b988" stroke="#4a3527" stroke-width="0.2"/>
+
+    <!-- floor: tiles on top, thick wooden edge slabs facing the void -->
+    <g>${tiles}</g>
+    <polygon points="14,48 50,66 50,70 14,52" fill="#8a5f38" stroke="#4a3527" stroke-width="0.35"/>
+    <polygon points="50,66 86,48 86,52 50,70" fill="#6d4a2a" stroke="#4a3527" stroke-width="0.35"/>
+
+    <!-- warm pool of light on the floor under the pendant -->
+    <ellipse cx="50" cy="44" rx="26" ry="13" fill="url(#poolglow)" pointer-events="none"/>
+
+    <!-- the hanging sign, on the left wall -->
+    <g transform="translate(16.5,21) skewY(-26.57)">
+      <circle cx="7.5" cy="-6.2" r="0.45" fill="#4a3527"/>
+      <path d="M7.5 -6.2 L2 -2.4 M7.5 -6.2 L13 -2.4" stroke="#4a3527" stroke-width="0.22" fill="none"/>
+      <rect x="0.6" y="-2.4" width="13.8" height="5.4" rx="0.7" fill="#b8874f" stroke="#4a3527" stroke-width="0.35"/>
+      <text x="7.5" y="-0.2" text-anchor="middle" font-size="1.32" font-family="Spline Sans Mono, monospace" fill="#f4ecd8">hello — you've</text>
+      <text x="7.5" y="1.7" text-anchor="middle" font-size="1.32" font-family="Spline Sans Mono, monospace" fill="#f4ecd8">found my room</text>
     </g>
-    <rect x="0" y="61.8" width="100" height="1.5" fill="#c6bfa9"/>
+
+    <!-- corkboard for guest notes, left wall -->
+    <g transform="translate(33,26.5) skewY(-26.57)">
+      <rect x="0" y="-6" width="12.6" height="9.4" rx="0.5" fill="#b8874f" stroke="#4a3527" stroke-width="0.4"/>
+      <rect x="0.8" y="-5.2" width="11" height="7.8" fill="#d8a97c" stroke="#9d6b32" stroke-width="0.25"/>
+    </g>
+
+    <!-- the pendant lamp, hanging into the room from above -->
     <g id="pendant">
-      <line x1="50.5" y1="0" x2="50.5" y2="35.6" stroke="#3a3230" stroke-width="0.28"/>
-      <path d="M44.6 41 L47.6 35.6 h5.8 L56.4 41 Z" fill="#e8c88f" stroke="#3a3230" stroke-width="0.32"/>
-      <g stroke="#c9a06a" stroke-width="0.22"><line x1="46.4" y1="40.4" x2="48.6" y2="36"/><line x1="48.6" y1="40.7" x2="49.9" y2="36"/><line x1="52.4" y1="40.7" x2="51.4" y2="36"/><line x1="54.6" y1="40.4" x2="52.6" y2="36"/></g>
-      <circle cx="50.5" cy="41.6" r="0.95" fill="#ffd9a0" stroke="#3a3230" stroke-width="0.22"/>
+      <line x1="50" y1="0" x2="50" y2="10.6" stroke="#4a3527" stroke-width="0.3"/>
+      <path d="M45.6 15.4 L48 10.6 h4 L54.4 15.4 Z" fill="#f2d38a" stroke="#4a3527" stroke-width="0.32"/>
+      <ellipse cx="50" cy="15.5" rx="4.4" ry="1.35" fill="#dab86a" stroke="#4a3527" stroke-width="0.3"/>
+      <circle cx="50" cy="16.2" r="0.85" fill="#ffe4b0" stroke="#4a3527" stroke-width="0.22"/>
     </g>
-    <g transform="rotate(-2 24 15)">
-      <circle cx="24" cy="6" r="0.5" fill="#3a3230"/>
-      <path d="M24 6 L15.5 12 M24 6 L32.5 12" stroke="#3a3230" stroke-width="0.22" fill="none"/>
-      <rect x="13" y="12" width="22" height="7.6" rx="1" fill="#a67c52" stroke="#3a3230" stroke-width="0.4"/>
-      <rect x="13.8" y="12.8" width="20.4" height="6" rx="0.6" fill="none" stroke="#7d5b3a" stroke-width="0.22"/>
-      <text x="24" y="15.3" text-anchor="middle" font-size="1.7" font-family="Spline Sans Mono, monospace" fill="#f0e6d2">hello — you've</text>
-      <text x="24" y="17.7" text-anchor="middle" font-size="1.7" font-family="Spline Sans Mono, monospace" fill="#f0e6d2">found my room</text>
-    </g>
-    <g transform="rotate(-1 50 96)">
+
+    <!-- doormat at the front step -->
+    <g id="doormat" transform="translate(0,-3.2)">
       <g id="mat-front">
-        <rect x="41" y="93.6" width="18" height="4.6" rx="1.4" fill="#a05c3e" stroke="#3a3230" stroke-width="0.4"/>
-        <rect x="42" y="94.4" width="16" height="3" rx="0.8" fill="none" stroke="#7a4029" stroke-width="0.25" stroke-dasharray="0.7 0.5"/>
-        <text x="50" y="96.6" text-anchor="middle" font-size="1.5" font-family="Spline Sans Mono, monospace" fill="#f0e6d2">welcome</text>
+        <polygon points="50,64.8 57,68.3 50,71.8 43,68.3" fill="#c9694a" stroke="#4a3527" stroke-width="0.35"/>
+        <polygon points="50,66 54.6,68.3 50,70.6 45.4,68.3" fill="none" stroke="#96482f" stroke-width="0.25" stroke-dasharray="0.7 0.5"/>
+        <text x="50" y="68.9" text-anchor="middle" font-size="1.35" font-family="Spline Sans Mono, monospace" fill="#f4ecd8">welcome</text>
       </g>
       <g id="mat-under" style="display:none">
-        <rect x="41" y="93.6" width="18" height="4.6" rx="1.4" fill="#7a4029" stroke="#3a3230" stroke-width="0.4"/>
-        <g transform="rotate(16 46.5 95.9)">
-          <circle cx="45.8" cy="95.9" r="0.85" fill="none" stroke="#e8c46a" stroke-width="0.45"/>
-          <line x1="46.65" y1="95.9" x2="49.4" y2="95.9" stroke="#e8c46a" stroke-width="0.45"/>
-          <line x1="48.4" y1="95.9" x2="48.4" y2="96.7" stroke="#e8c46a" stroke-width="0.45"/>
-          <line x1="49.3" y1="95.9" x2="49.3" y2="96.9" stroke="#e8c46a" stroke-width="0.45"/>
+        <polygon points="50,64.8 57,68.3 50,71.8 43,68.3" fill="#8a4530" stroke="#4a3527" stroke-width="0.35"/>
+        <g transform="rotate(14 49 68.3)">
+          <circle cx="47.8" cy="68.3" r="0.8" fill="none" stroke="#f2d38a" stroke-width="0.4"/>
+          <line x1="48.6" y1="68.3" x2="51.2" y2="68.3" stroke="#f2d38a" stroke-width="0.4"/>
+          <line x1="50.3" y1="68.3" x2="50.3" y2="69" stroke="#f2d38a" stroke-width="0.4"/>
+          <line x1="51.1" y1="68.3" x2="51.1" y2="69.2" stroke="#f2d38a" stroke-width="0.4"/>
         </g>
-        <text x="53.8" y="96.5" text-anchor="middle" font-size="1.05" font-family="Spline Sans Mono, monospace" fill="#f0e6d2">the spare key</text>
+        <text x="50" y="71" text-anchor="middle" font-size="0.95" font-family="Spline Sans Mono, monospace" fill="#f2d38a">the spare key</text>
       </g>
-    </g>`;
+    </g>
+
+    <!-- house plants tucked into the corner and by the tv -->
+    <g transform="translate(46,31) scale(0.09)">${plantCubes(0, 0, 1.6)}</g>
+    <g transform="translate(79.5,43.5) scale(0.075)">${plantCubes(0, 0, 1.4)}</g>`;
+
   const bySpot = Object.fromEntries(ROOMS[0].spots.map(s => [s.id, s]));
   const objects = SCENE_ORDER.map(id => {
     const s = bySpot[id];
     const a = s && ART[s.art || s.id];
     if (!a) return '';
     const [bl, bt, bw, bh] = s.box;
-    return `<svg class="obj" id="obj-${s.id}" x="${bl}" y="${bt}" width="${bw}" height="${bh}"
+    const svg = `<svg class="obj" id="obj-${s.id}" x="${bl}" y="${bt}" width="${bw}" height="${bh}"
                  viewBox="${a.vb}" preserveAspectRatio="xMidYMax meet" overflow="visible">${a.inner}</svg>`;
+    if (a.wall === 'left') return `<g style="transform: skewY(-26.57deg); transform-origin: ${bl + bw / 2}px ${bt + bh / 2}px">${svg}</g>`;
+    if (a.wall === 'right') return `<g style="transform: skewY(26.57deg); transform-origin: ${bl + bw / 2}px ${bt + bh / 2}px">${svg}</g>`;
+    return svg;
   }).join('');
-  scene.innerHTML =
-    `<g class="lay-back">${shell}</g>` +
-    `<g class="lay-front">${objects}</g>` +
-    `<rect x="0" y="0" width="100" height="100" fill="url(#wallspot)" pointer-events="none"/>`;
+
+  scene.innerHTML = `<g class="lay-back">${shell}</g><g class="lay-front">${objects}</g>`;
 
   /* dust motes drifting through the pendant light */
   const room = scene.parentElement;
   room.querySelectorAll('.mote').forEach(el => el.remove());
-  [[52, 44, 0], [49, 48, 3], [54, 52, 6], [47, 43, 1.5], [51, 56, 7.5]].forEach(([x, y, delay]) => {
+  [[49, 22, 0], [52, 26, 3], [48, 30, 6], [53, 20, 1.5], [50, 34, 7.5]].forEach(([x, y, delay]) => {
     const m = document.createElement('span');
     m.className = 'mote';
     m.style.cssText = `left:${x}%;top:${y}%;animation-delay:${delay}s`;
@@ -1194,13 +1227,13 @@ function buildScene() {
     book.setAttribute('aria-haspopup', 'dialog');
     book.setAttribute('aria-label', 'the index — the full list of things in the room');
     book.title = 'the index';
-    book.style.cssText = 'left:46%;top:53%;width:2%;height:4.4%';
+    book.style.cssText = 'left:57.2%;top:19.5%;width:2%;height:4.4%';
     book.innerHTML = `<svg viewBox="0 0 20 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="2" y="2" width="16" height="40" rx="2" fill="#e8d9b8" stroke="#3a3230" stroke-width="1.8"/>
-      <rect x="2" y="5" width="16" height="4" fill="#b0453a"/>
-      <rect x="2" y="35" width="16" height="4" fill="#b0453a"/>
+      <rect x="2" y="2" width="16" height="40" rx="2" fill="#eadfc8" stroke="#4a3527" stroke-width="1.8"/>
+      <rect x="2" y="5" width="16" height="4" fill="#c9694a"/>
+      <rect x="2" y="35" width="16" height="4" fill="#c9694a"/>
       <text x="10" y="23" text-anchor="middle" font-size="5.4" font-family="Spline Sans Mono, monospace"
-            fill="#43362a" transform="rotate(90 10 22)">index</text>
+            fill="#4a3527" transform="rotate(90 10 22)">index</text>
     </svg>`;
     book.addEventListener('click', openInventory);
     room.appendChild(book);
@@ -1212,7 +1245,7 @@ function buildScene() {
     mat.type = 'button';
     mat.className = 'matspot';
     mat.setAttribute('aria-label', 'the doormat');
-    mat.style.cssText = 'left:40%;top:92.6%;width:20%;height:6.2%';
+    mat.style.cssText = 'left:42.5%;top:60.5%;width:15%;height:8.5%';
     let taps = [], flipped = false;
     mat.addEventListener('click', () => {
       const now = Date.now();
@@ -1225,7 +1258,7 @@ function buildScene() {
         flipSnd();
         document.getElementById('mat-front').style.display = 'none';
         document.getElementById('mat-under').style.display = '';
-        speak(room, 50, 90, "the spare key. don't tell anyone.");
+        speak(room, 50, 58, "the spare key. don't tell anyone.");
         setTimeout(() => {
           document.getElementById('mat-front').style.display = '';
           document.getElementById('mat-under').style.display = 'none';
@@ -1248,9 +1281,9 @@ function buildScene() {
     bell.setAttribute('aria-label', 'the little bell — silences the room');
     bell.title = 'the bell';
     bell.innerHTML = `<svg viewBox="0 0 40 46" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M20 6 C11 6 8 14 8 22 L8 30 L4 36 L36 36 L32 30 L32 22 C32 14 29 6 20 6 Z" fill="#d9b87c" stroke="#3a3230" stroke-width="2.4"/>
-      <circle cx="20" cy="40" r="3.4" fill="#d9b87c" stroke="#3a3230" stroke-width="2"/>
-      <line class="slash" x1="6" y1="4" x2="34" y2="44" stroke="#b3402e" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M20 6 C11 6 8 14 8 22 L8 30 L4 36 L36 36 L32 30 L32 22 C32 14 29 6 20 6 Z" fill="#dab86a" stroke="#4a3527" stroke-width="2.4"/>
+      <circle cx="20" cy="40" r="3.4" fill="#dab86a" stroke="#4a3527" stroke-width="2"/>
+      <line class="slash" x1="6" y1="4" x2="34" y2="44" stroke="#c9584a" stroke-width="3.4" stroke-linecap="round"/>
     </svg>`;
     bell.addEventListener('click', () => {
       sound.muted = !sound.muted;
@@ -1261,7 +1294,6 @@ function buildScene() {
     });
     room.appendChild(bell);
   }
-
 }
 
 function openInventory() {
@@ -1440,7 +1472,7 @@ function updateEmbers(on) {
     const ember = document.createElement('div');
     ember.className = 'ember';
     ember.setAttribute('aria-hidden', 'true');
-    const x = 21 + Math.random() * 8, y = 58 + Math.random() * 9;
+    const x = 29 + Math.random() * 8, y = 34 + Math.random() * 7;
     ember.style.cssText =
       `left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;` +
       `animation-delay:${(i * 1.1 + Math.random()).toFixed(1)}s;` +
@@ -1774,7 +1806,7 @@ function spawnCat(roomData, room) {
 
   /* every few minutes the cat quietly relocates, as cats do */
   if (!reducedMotion) {
-    const perches = [roomData.cat, { x: 63.5, y: 54.3 }, { x: 28, y: 77.5 }];
+    const perches = [roomData.cat, { x: 20, y: 41 }, { x: 53, y: 56 }];
     let at = 0;
     cat.style.transition = 'left 9s ease-in-out, top 9s ease-in-out';
     (function wander() {
@@ -1904,18 +1936,18 @@ function rareChance() { return Math.random() < 0.07; }
 const RARES = {
   tv(o, r, s) {
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    g.innerHTML = `<rect x="27" y="45" width="60" height="48" rx="8" fill="#1d2620"/>
-      <ellipse cx="57" cy="70" rx="16" ry="14" fill="#e0985a"/>
-      <path d="M44 60 L48 48 L54 58 Z" fill="#e0985a"/><path d="M70 60 L66 48 L60 58 Z" fill="#e0985a"/>
-      <circle cx="51" cy="68" r="2.2" fill="#1d2620"/><circle cx="63" cy="68" r="2.2" fill="#1d2620"/>
-      <ellipse cx="57" cy="75" rx="3" ry="2.4" fill="#1d2620"/>`;
+    g.innerHTML = `<polygon points="60,49 94,66 94,98 60,81" fill="#1d2620"/>
+      <ellipse cx="77" cy="76" rx="11" ry="10" fill="#e0985a"/>
+      <path d="M68 69 L71 60 L76 68 Z" fill="#e0985a"/><path d="M86 69 L83 60 L78 68 Z" fill="#e0985a"/>
+      <circle cx="73" cy="75" r="1.7" fill="#1d2620"/><circle cx="81" cy="75" r="1.7" fill="#1d2620"/>
+      <ellipse cx="77" cy="80" rx="2.2" ry="1.8" fill="#1d2620"/>`;
     o.appendChild(g);
     setTimeout(() => g.remove(), 2200);
     speak(r, s.x, s.y - 9, 'wait — was that the dog?');
   },
   mirror(o, r, s) {
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    g.innerHTML = `<path d="M40 78 C34 74 33 66 38 61 C43 56 50 55 57 56 C60 51 64 50 66 53 L68 50 L70 54 L73 51 L74 56 C79 58 82 63 81 68 C80 75 72 79 62 79 C53 80 45 80 40 78 Z" fill="#3a3230" opacity="0.55"/>`;
+    g.innerHTML = `<path d="M40 78 C34 74 33 66 38 61 C43 56 50 55 57 56 C60 51 64 50 66 53 L68 50 L70 54 L73 51 L74 56 C79 58 82 63 81 68 C80 75 72 79 62 79 C53 80 45 80 40 78 Z" fill="#4a3527" opacity="0.5"/>`;
     o.appendChild(g);
     setTimeout(() => g.remove(), 2000);
     speak(r, s.x, s.y - 8, '…something moved in there.');
@@ -1926,14 +1958,14 @@ const RARES = {
   },
   couch(o, r, s) {
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    g.innerHTML = `<g transform="rotate(-14 120 160)"><path d="M112 150 q-2 14 6 18 q10 4 14 -4 q2 -6 -4 -8 l2 -10 q-8 -4 -18 4 Z" fill="#9db7a5" stroke="#3a3230" stroke-width="2"/><path d="M112 154 q8 -4 16 -1" stroke="#e8d9b8" stroke-width="2.4" fill="none"/></g>`;
+    g.innerHTML = `<g transform="rotate(-14 70 135)"><path d="M62 128 q-2 14 6 18 q10 4 14 -4 q2 -6 -4 -8 l2 -10 q-8 -4 -18 4 Z" fill="#9db7a5" stroke="#4a3527" stroke-width="2"/><path d="M62 132 q8 -4 16 -1" stroke="#eadfc8" stroke-width="2.4" fill="none"/></g>`;
     o.appendChild(g);
     setTimeout(() => g.remove(), 3000);
     speak(r, s.x, s.y - 12, "oh. that's where that sock went.");
   },
   shelves(o, r, s) {
     const lean = o.querySelector('#leanbook');
-    if (lean) lean.setAttribute('transform', 'rotate(10 48 52)');
+    if (lean) lean.setAttribute('transform', 'rotate(14 76 70)');
     thud();
     speak(r, s.x, s.y - 11, '*thunk*');
   },
@@ -1942,7 +1974,7 @@ const RARES = {
     try { localStorage.setItem('room-rug-coin', '1'); } catch {}
     foundSecret('coin');
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    g.innerHTML = `<circle cx="30" cy="150" r="9" fill="#e8c46a" stroke="#8a5a2e" stroke-width="2"/><text x="30" y="154" text-anchor="middle" font-size="10" fill="#8a5a2e" font-family="Spline Sans Mono, monospace">¢</text>`;
+    g.innerHTML = `<circle cx="26" cy="66" r="8" fill="#f2d38a" stroke="#96602c" stroke-width="2"/><text x="26" y="70" text-anchor="middle" font-size="9" fill="#96602c" font-family="Spline Sans Mono, monospace">¢</text>`;
     o.appendChild(g);
     setTimeout(() => g.remove(), 4000);
     speak(r, s.x - 12, s.y - 6, "a coin under the fringe — it's yours now.");
