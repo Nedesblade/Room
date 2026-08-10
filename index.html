@@ -554,8 +554,6 @@
   }
   .obj { transition: transform 0.25s ease; }
   .obj.lift { transform: translateY(-1px); }
-  .lay-back { transform: translateX(calc(var(--parx, 0) * -0.06px)); transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.4, 1); }
-  .lay-front { transform: translateX(calc(var(--parx, 0) * 0.12px)); transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.4, 1); }
   .blackout {
     position: fixed; inset: 0;
     background: #050606;
@@ -1264,14 +1262,6 @@ function buildScene() {
     room.appendChild(bell);
   }
 
-  /* a whisper of parallax: the wall hangs back, the furniture leans in */
-  if (matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.addEventListener('pointermove', e => {
-      const r = scene.getBoundingClientRect();
-      const t = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
-      scene.style.setProperty('--parx', (t * 8).toFixed(2));
-    }, { passive: true });
-  }
 }
 
 function openInventory() {
