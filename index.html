@@ -81,32 +81,32 @@
   main { display: contents; }
   .room { position: relative; width: min(94dvh, 96vw); margin: 0; }
   .room > .photo { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+  /* the scene is authored as vectors but shown through a low-res pixel
+     pipeline — the canvas is the picture, the svg is the blueprint */
+  canvas.photo { image-rendering: pixelated; }
+  #scene { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; pointer-events: none; }
+  .pixel-sprite, .pixel-sprite rect { shape-rendering: crispEdges; }
+  .wall-text {
+    position: absolute;
+    transform: translate(-50%, -50%) skewY(-26.57deg);
+    font-family: 'Spline Sans Mono', ui-monospace, monospace;
+    font-size: clamp(6px, 1.4vmin, 12px);
+    line-height: 1.4;
+    color: #f4ecd8;
+    text-align: center;
+    text-shadow: 0 1px 0 rgba(74,53,39,0.7);
+    pointer-events: none;
+    z-index: 1;
+    white-space: nowrap;
+  }
+  .wall-text.mat { transform: translate(-50%, -50%) scale(1, 0.62); }
 
-  /* ---- life in the drawn room -------------------------------------- */
-  .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flamewob 1.1s ease-in-out infinite; }
-  .flame.f2 { animation-duration: 0.9s; animation-delay: 0.25s; }
-  .flame.f3 { animation-duration: 1.3s; animation-delay: 0.5s; }
-  @keyframes flamewob {
-    0%, 100% { transform: scaleY(1) skewX(0deg); opacity: 0.95; }
-    35%      { transform: scaleY(1.12) skewX(2.5deg); opacity: 1; }
-    70%      { transform: scaleY(0.92) skewX(-2deg); opacity: 0.85; }
-  }
-  .swayleaf { transform-box: fill-box; transform-origin: 50% 100%; animation: leafsway 4.5s ease-in-out infinite; }
-  .swayleaf.s2 { animation-delay: 1.1s; animation-duration: 5.2s; }
-  .swayleaf.s3 { animation-delay: 2.3s; animation-duration: 3.9s; }
-  @keyframes leafsway {
-    0%, 100% { transform: rotate(-2.5deg); }
-    50%      { transform: rotate(2.5deg); }
-  }
-  .static-shimmer { animation: shimmer 0.18s steps(2) infinite; }
-  @keyframes shimmer { 0% { opacity: 0.5; } 100% { opacity: 0.72; } }
+  /* ---- life in the drawn room -------------------------------------- */ 100% { opacity: 0.72; } }
   .tail { transform-box: fill-box; transform-origin: 15% 80%; animation: tailwag 0.7s ease-in-out infinite; }
   @keyframes tailwag {
     0%, 100% { transform: rotate(-8deg); }
     50%      { transform: rotate(14deg); }
-  }
-  .cursorblink { animation: cblink 1.1s steps(1) infinite; }
-  @keyframes cblink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+  } 50% { opacity: 0; } }
   .mote {
     position: absolute;
     width: 0.45%; aspect-ratio: 1;
@@ -552,8 +552,6 @@
     box-shadow: none;
     filter: drop-shadow(0 22px 28px rgba(0,0,0,0.55));
   }
-  .obj { transition: transform 0.25s ease; }
-  .obj.lift { transform: translateY(-1px); }
   .blackout {
     position: fixed; inset: 0;
     background: #050606;
@@ -571,24 +569,7 @@
   .toy, .cat, .scrap { z-index: 3; }
   .poke .tag { opacity: 0; }
   .poke:hover .tag, .poke:focus-visible .tag { opacity: 1; }
-  .poke:focus-visible { outline: 2px dashed rgba(236,228,216,0.8); outline-offset: 2px; }
-  @keyframes stokeflare { 0% { filter: brightness(1); } 22% { filter: brightness(1.3); } 100% { filter: brightness(1); } }
-  .obj.stoke { animation: stokeflare 1.5s ease-out; }
-  .obj.stoke .flame { animation-duration: 0.4s; }
-  @keyframes blipflash { 0% { filter: brightness(1); } 30% { filter: brightness(1.45); } 100% { filter: brightness(1); } }
-  .obj.blipflash { animation: blipflash 0.7s ease-out; }
-  @keyframes plump {
-    0% { transform: scale(1, 1); } 30% { transform: scale(1.03, 0.95); }
-    62% { transform: scale(0.99, 1.03); } 100% { transform: scale(1, 1); }
-  }
-  .obj.plump { animation: plump 0.55s ease-out; transform-box: fill-box; transform-origin: 50% 100%; }
-  @keyframes objwobble {
-    0% { transform: rotate(0); } 25% { transform: rotate(1.6deg); }
-    58% { transform: rotate(-1.2deg); } 100% { transform: rotate(0); }
-  }
-  .obj.wobble { animation: objwobble 0.6s ease-out; transform-box: fill-box; transform-origin: 50% 15%; }
-  @keyframes rugripple { 0% { transform: scale(1); } 35% { transform: scale(1.012, 1.06); } 100% { transform: scale(1); } }
-  .obj.ripple { animation: rugripple 0.6s ease-out; transform-box: fill-box; transform-origin: 50% 60%; }
+  .poke:focus-visible { outline: 2px dashed rgba(236,228,216,0.8); outline-offset: 2px; } 22% { filter: brightness(1.3); } 100% { filter: brightness(1); } } 30% { filter: brightness(1.45); } 100% { filter: brightness(1); } } 35% { transform: scale(1.012, 1.06); } 100% { transform: scale(1); } }
   @media (prefers-reduced-motion: reduce) {
     .obj { transition: none; }
     .obj.stoke, .obj.blipflash, .obj.plump, .obj.wobble, .obj.ripple { animation: none; }
@@ -596,14 +577,6 @@
 
   /* ---- whimsy machinery -------------------------------------------- */
   .pupil { transition: transform 0.12s linear; }
-  #pendant { transform-box: view-box; transform-origin: 50px 0; }
-  #pendant.swinging { animation: pendswing 3.8s ease-in-out; }
-  @keyframes pendswing {
-    0% { transform: rotate(0); } 12% { transform: rotate(5.5deg); }
-    30% { transform: rotate(-4deg); } 48% { transform: rotate(2.6deg); }
-    66% { transform: rotate(-1.4deg); } 84% { transform: rotate(0.6deg); }
-    100% { transform: rotate(0); }
-  }
   .matspot {
     position: absolute;
     z-index: 1;
@@ -788,7 +761,10 @@
           <rect class="nub" x="14.5" y="16" width="11" height="15" rx="5.5" fill="#e8d9b8" stroke="#3a3230" stroke-width="2"/>
         </svg>
       </button>
-      <svg class="photo" id="scene" viewBox="0 0 100 100" role="img"
+      <canvas class="photo" id="pixels" aria-hidden="true"></canvas>
+      <span class="wall-text" aria-hidden="true" style="left:24%;top:14.6%">hello — you've<br>found my room</span>
+      <span class="wall-text mat" aria-hidden="true" style="left:50%;top:64.9%">welcome</span>
+      <svg id="scene" viewBox="0 0 100 100" width="880" height="880" role="img"
            aria-label="An illustrated living room: a brick fireplace with a crackling fire, a woven couch, a round red rug with a corgi on it, a small TV showing static, shelves of books, a red sideboard with a little radio, a desk and chair, a round mirror, framed prints on the walls, a leather suitcase by the couch, and a pendant lamp overhead."></svg>
       <div class="grade" aria-hidden="true"></div>
     </div>
@@ -871,7 +847,7 @@ const ROOMS = [
     ],
     toys: [
       { id: 'lamp',     kind: 'lamp',     label: 'the lamp',      x: 50,   y: 14,   glow: 'pendant' },
-      { id: 'radio',    kind: 'radio',    label: 'the radio',     x: 24,   y: 46.5 },
+      { id: 'radio',    kind: 'radio',    label: 'the radio',     x: 23.5, y: 47.5 },
       { id: 'corgi',    kind: 'corgi',    label: 'the dog',       x: 50,   y: 52,   box: [46, 46, 8, 11] },
       { id: 'notebook', kind: 'notebook', label: 'the guestbook', x: 56,   y: 61.5 },
       { id: 'plane',    kind: 'plane',    label: 'the plane',     x: 78,   y: 10,   w: 8 },
@@ -960,6 +936,18 @@ function plantCubes(x, y, s = 1) {
          ib(x + 7 * s, y, 1.6 * s, 1.6 * s, 10 * s, '#9fbe80', '#7fa063', '#65824d') +
          ib(x + 1 * s, y - 6 * s, 1.5 * s, 1.5 * s, 9 * s, '#aece8e', '#8fae72', '#71905b');
 }
+/* pixel sprites: character maps become grids of crisp squares */
+function sprite(rows, pal, cell = 10) {
+  let out = '';
+  rows.forEach((row, y) => {
+    [...row].forEach((ch, x) => {
+      const c = pal[ch];
+      if (c) out += `<rect x="${x * cell}" y="${y * cell}" width="${cell}" height="${cell}" fill="${c}"/>`;
+    });
+  });
+  return out;
+}
+
 const WOOD = ['#c08a48', '#9d6b32', '#7f5426'];
 const DWOOD = ['#a06e36', '#7f5426', '#66421e'];
 const BLUE = ['#b3cfe0', '#8fb0c8', '#7092ab'];
@@ -1010,9 +998,9 @@ const ART = {
     ${plantCubes(96, 2, 0.9)}
     ${ib(86, 32, 6, 5, 56, '#d0806a', '#b05c48', '#96483a')}
     <polygon points="46,76 78,92 78,132 46,116" fill="#2c1f16" stroke="#4a3527" stroke-width="2"/>
-    <g class="flame"><path d="M62 122 C52 112 55 100 62 93 C63 102 68 103 69 97 C75 105 72 116 62 122 Z" fill="#ff9d54"/></g>
-    <g class="flame f2"><path d="M55 124 C50 118 51 110 56 106 C57 112 60 113 60 109 C64 114 61 121 55 124 Z" fill="#ffc072"/></g>
-    <g class="flame f3"><path d="M70 121 C66 117 66 110 70 106 C70 111 73 112 74 109 C76 114 74 118 70 121 Z" fill="#ffe09a"/></g>
+    <g class="flame" data-pivot="62 122"><path d="M62 122 C52 112 55 100 62 93 C63 102 68 103 69 97 C75 105 72 116 62 122 Z" fill="#ff9d54"/></g>
+    <g class="flame f2" data-pivot="55 124"><path d="M55 124 C50 118 51 110 56 106 C57 112 60 113 60 109 C64 114 61 121 55 124 Z" fill="#ffc072"/></g>
+    <g class="flame f3" data-pivot="70 121"><path d="M70 121 C66 117 66 110 70 106 C70 111 73 112 74 109 C76 114 74 118 70 121 Z" fill="#ffe09a"/></g>
     <g stroke="#8a3a30" stroke-width="1" opacity="0.7">
       <line x1="30" y1="52" x2="86" y2="80"/><line x1="30" y1="68" x2="86" y2="96"/>
       <line x1="30" y1="84" x2="86" y2="112"/><line x1="86" y1="66" x2="146" y2="36"/>
@@ -1153,8 +1141,6 @@ function buildScene() {
       <circle cx="7.5" cy="-6.2" r="0.45" fill="#4a3527"/>
       <path d="M7.5 -6.2 L2 -2.4 M7.5 -6.2 L13 -2.4" stroke="#4a3527" stroke-width="0.22" fill="none"/>
       <rect x="0.6" y="-2.4" width="13.8" height="5.4" rx="0.7" fill="#b8874f" stroke="#4a3527" stroke-width="0.35"/>
-      <text x="7.5" y="-0.2" text-anchor="middle" font-size="1.32" font-family="Spline Sans Mono, monospace" fill="#f4ecd8">hello — you've</text>
-      <text x="7.5" y="1.7" text-anchor="middle" font-size="1.32" font-family="Spline Sans Mono, monospace" fill="#f4ecd8">found my room</text>
     </g>
 
     <!-- corkboard for guest notes, left wall -->
@@ -1176,7 +1162,6 @@ function buildScene() {
       <g id="mat-front">
         <polygon points="50,64.8 57,68.3 50,71.8 43,68.3" fill="#c9694a" stroke="#4a3527" stroke-width="0.35"/>
         <polygon points="50,66 54.6,68.3 50,70.6 45.4,68.3" fill="none" stroke="#96482f" stroke-width="0.25" stroke-dasharray="0.7 0.5"/>
-        <text x="50" y="68.9" text-anchor="middle" font-size="1.35" font-family="Spline Sans Mono, monospace" fill="#f4ecd8">welcome</text>
       </g>
       <g id="mat-under" style="display:none">
         <polygon points="50,64.8 57,68.3 50,71.8 43,68.3" fill="#8a4530" stroke="#4a3527" stroke-width="0.35"/>
@@ -1202,9 +1187,13 @@ function buildScene() {
     const [bl, bt, bw, bh] = s.box;
     const svg = `<svg class="obj" id="obj-${s.id}" x="${bl}" y="${bt}" width="${bw}" height="${bh}"
                  viewBox="${a.vb}" preserveAspectRatio="xMidYMax meet" overflow="visible">${a.inner}</svg>`;
-    if (a.wall === 'left') return `<g style="transform: skewY(-26.57deg); transform-origin: ${bl + bw / 2}px ${bt + bh / 2}px">${svg}</g>`;
-    if (a.wall === 'right') return `<g style="transform: skewY(26.57deg); transform-origin: ${bl + bw / 2}px ${bt + bh / 2}px">${svg}</g>`;
-    return svg;
+    /* each object gets a wrapper the animation loop can transform;
+       wall pieces carry their skew as a matrix (canvas-safe) */
+    const ox = bl + bw / 2, oy = bt + bh / 2;
+    const base =
+      a.wall === 'left'  ? `matrix(1,-0.5,0,1,0,${(0.5 * ox).toFixed(2)})` :
+      a.wall === 'right' ? `matrix(1,0.5,0,1,0,${(-0.5 * ox).toFixed(2)})` : '';
+    return `<g class="objwrap" id="wrap-${s.id}" data-base="${base}" data-pivot="${ox} ${bt + bh}" transform="${base}">${svg}</g>`;
   }).join('');
 
   scene.innerHTML = `<g class="lay-back">${shell}</g><g class="lay-front">${objects}</g>`;
@@ -1300,6 +1289,114 @@ function openInventory() {
   const inv = document.getElementById('inventory');
   if (inv && !inv.open) inv.showModal();
 }
+
+/* ---- the picture engine ----------------------------------------------
+   The room runs like a little game now: a fixed-step loop poses the
+   vector blueprint, then each frame is rasterized tiny and blown up
+   into chunky pixels — that's where the pixel-art look comes from. */
+const FXE = new Map(); /* element -> {type, t0, dur} */
+function fxTrigger(el, type, dur = 1600) {
+  if (!el) return;
+  FXE.set(el, { type, t0: performance.now(), dur });
+}
+
+let sceneRefs = null;
+function cacheSceneRefs() {
+  const scene = document.getElementById('scene');
+  if (!scene) return;
+  sceneRefs = {
+    scene,
+    flames: [...scene.querySelectorAll('.flame')],
+    shimmer: scene.querySelector('.static-shimmer'),
+    cursor: scene.querySelector('.cursorblink'),
+    wraps: [...scene.querySelectorAll('.objwrap')],
+  };
+}
+
+function poseScene(now) {
+  const R = sceneRefs;
+  if (!R) return;
+  const t = now / 1000;
+  R.flames.forEach((f, i) => {
+    const [px, py] = (f.dataset.pivot || '0 0').split(' ').map(Number);
+    const sy = 1 + 0.14 * Math.sin(t * 6 + i * 2.1);
+    const sk = 3 * Math.sin(t * 4.2 + i * 1.3);
+    f.setAttribute('transform',
+      `translate(${px} ${py}) scale(1 ${sy.toFixed(2)}) skewX(${sk.toFixed(1)}) translate(${-px} ${-py})`);
+  });
+  if (R.shimmer) R.shimmer.setAttribute('opacity', (0.3 + 0.25 * (Math.floor(t * 8) % 2)).toFixed(2));
+  if (R.cursor) R.cursor.setAttribute('opacity', Math.floor(t * 2) % 2 ? '0' : '1');
+
+  for (const [el, fx] of FXE) {
+    const k = (now - fx.t0) / fx.dur;
+    if (k >= 1) {
+      FXE.delete(el);
+      el.setAttribute('transform', el.dataset.base || '');
+      continue;
+    }
+    const [px, py] = (el.dataset.pivot || '50 50').split(' ').map(Number);
+    const decay = Math.exp(-3 * k);
+    let extra = '';
+    if (fx.type === 'swinging') {
+      const a = 6 * decay * Math.sin(k * Math.PI * 5);
+      el.setAttribute('transform', `rotate(${a.toFixed(1)} 50 0)`);
+      continue;
+    }
+    if (fx.type === 'plump') {
+      const sq = 1 + 0.06 * decay * Math.sin(k * Math.PI * 3);
+      extra = `translate(${px} ${py}) scale(${(2 - sq).toFixed(3)} ${sq.toFixed(3)}) translate(${-px} ${-py})`;
+    } else if (fx.type === 'wobble') {
+      const a = 2.2 * decay * Math.sin(k * Math.PI * 4);
+      extra = `rotate(${a.toFixed(2)} ${px} ${py})`;
+    } else if (fx.type === 'ripple') {
+      const sx = 1 + 0.05 * decay * Math.sin(k * Math.PI * 2.5);
+      extra = `translate(${px} ${py}) scale(${sx.toFixed(3)} 1) translate(${-px} ${-py})`;
+    } else { /* stoke, blipflash: a quick excited pulse */
+      const sp = 1 + 0.05 * decay * Math.sin(k * Math.PI * 2);
+      extra = `translate(${px} ${py}) scale(${sp.toFixed(3)}) translate(${-px} ${-py})`;
+    }
+    el.setAttribute('transform', `${el.dataset.base || ''} ${extra}`.trim());
+  }
+
+  for (const w of R.wraps) {
+    if (FXE.has(w)) continue;
+    const base = w.dataset.base || '';
+    w.setAttribute('transform', w.classList.contains('lift') ? `${base} translate(0 -1.1)`.trim() : base);
+  }
+}
+
+const PIXRES = 216;
+const pixCanvas = document.getElementById('pixels');
+const pixCtx = pixCanvas ? pixCanvas.getContext('2d') : null;
+if (pixCanvas) { pixCanvas.width = PIXRES; pixCanvas.height = PIXRES; }
+const pixImg = new Image();
+let pixBusy = false, pixUrl = null;
+pixImg.onload = () => {
+  pixCtx.clearRect(0, 0, PIXRES, PIXRES);
+  pixCtx.drawImage(pixImg, 0, 0, PIXRES, PIXRES);
+  pixBusy = false;
+};
+pixImg.onerror = () => { pixBusy = false; };
+function rasterize() {
+  if (pixBusy || !pixCtx || !sceneRefs) return;
+  pixBusy = true;
+  const xml = new XMLSerializer().serializeToString(sceneRefs.scene);
+  if (pixUrl) URL.revokeObjectURL(pixUrl);
+  pixUrl = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml' }));
+  pixImg.src = pixUrl;
+}
+
+let lastFrame = 0;
+function gameLoop(now) {
+  requestAnimationFrame(gameLoop);
+  if (document.hidden) return;
+  const step = 1000 / (reducedMotion ? 4 : 11);
+  if (now - lastFrame < step) return;
+  lastFrame = now;
+  poseScene(reducedMotion ? 8000 : now);
+  rasterize();
+}
+requestAnimationFrame(gameLoop);
 
 /* ---- picking things up ----------------------------------------------
    Click an object and it lifts out of the photograph — a cropped piece
@@ -1626,41 +1723,53 @@ function makeToy(toy, room) {
   } else if (toy.kind === 'radio') {
     btn.setAttribute('aria-pressed', 'false');
     btn.style.width = '5.5%';
-    btn.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 100 74" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:block;width:100%;height:auto">
-      <line x1="76" y1="16" x2="92" y2="-4" stroke="#3a3230" stroke-width="2.4" stroke-linecap="round"/>
-      <rect x="6" y="14" width="88" height="54" rx="10" fill="#8a5a2e" stroke="#3a3230" stroke-width="3"/>
-      <rect x="14" y="22" width="72" height="38" rx="6" fill="#e8d9b8" stroke="#3a3230" stroke-width="2"/>
-      <circle cx="66" cy="41" r="12" fill="#d9b87c" stroke="#3a3230" stroke-width="2"/>
-      <line x1="66" y1="41" x2="72" y2="33" stroke="#3a3230" stroke-width="2"/>
-      <g stroke="#8a5a2e" stroke-width="2.4"><line x1="22" y1="28" x2="22" y2="54"/><line x1="29" y1="28" x2="29" y2="54"/><line x1="36" y1="28" x2="36" y2="54"/><line x1="43" y1="28" x2="43" y2="54"/></g>
+    btn.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+        class="pixel-sprite" style="display:block;width:100%;height:auto">
+      ${sprite([
+        '..........A.',
+        '.........A..',
+        'WWWWWWWWWWWW',
+        'WFKFKFKWWYWW',
+        'WFKFKFKWYYYW',
+        'WFKFKFKWWYWW',
+        'WWWWWWWWWWWW',
+        '.W........W.',
+      ], { A: '#4a3527', W: '#8a5a2e', F: '#eadfc8', K: '#3a2c22', Y: '#f2d38a' })}
     </svg>`);
     btn.addEventListener('click', () => playRadio(btn, room));
   } else if (toy.kind === 'notebook') {
     btn.setAttribute('aria-haspopup', 'dialog');
     btn.style.width = '6%';
-    btn.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 100 62" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:block;width:100%;height:auto">
-      <path d="M8 46 L50 54 L92 46 L92 14 L50 22 L8 14 Z" fill="#e8d9b8" stroke="#3a3230" stroke-width="2.6"/>
-      <path d="M50 22 L50 54" stroke="#3a3230" stroke-width="2"/>
-      <g stroke="#b3a894" stroke-width="1.6"><path d="M15 22 L44 28 M15 28 L44 34 M15 34 L44 40"/><path d="M56 28 L85 22 M56 34 L85 28 M56 40 L85 34"/></g>
-      <line x1="62" y1="50" x2="84" y2="44" stroke="#d99a5c" stroke-width="3.4" stroke-linecap="round"/>
-      <path d="M84 44 l5 -1.8 l-3.4 4.4 Z" fill="#3a3230"/>
+    btn.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 130 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+        class="pixel-sprite" style="display:block;width:100%;height:auto">
+      ${sprite([
+        '.PPPPPSPPPPP.',
+        'PPLLPPSPPLLPP',
+        'PPLLPPSPPLLPP',
+        'PPPPPPSPPPPPP',
+        '.PPPPPSPPPPP.',
+        '....EEEED....',
+      ], { P: '#eadfc8', L: '#b3a894', S: '#4a3527', E: '#d99a5c', D: '#3a2c22' })}
     </svg>`);
     btn.addEventListener('click', openNotebook);
   } else if (toy.kind === 'plane') {
     spark.remove(); /* the plane is its own attraction */
     btn.classList.add('plane');
     btn.style.width = `${toy.w}%`;
-    btn.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <line class="string" x1="50" y1="0" x2="50" y2="52" stroke="rgba(236,228,216,0.45)" stroke-width="1.5"/>
-      <ellipse cx="13" cy="82" rx="3" ry="16" fill="#3a3230" opacity="0.8"/>
-      <path d="M14 82 C20 70 40 66 60 70 L84 74 C90 75 90 85 84 86 L60 90 C40 94 20 92 14 82 Z" fill="#b0453a" stroke="#3a3230" stroke-width="2"/>
-      <path d="M76 74 L88 58 C91 56 94 58 93 62 L88 76 Z" fill="#e8d9b8" stroke="#3a3230" stroke-width="2"/>
-      <path d="M34 76 L64 70 C69 69 69 77 64 78 L34 84 C29 85 29 77 34 76 Z" fill="#e8d9b8" stroke="#3a3230" stroke-width="2"/>
-      <circle cx="40" cy="76" r="4" fill="#f4e8d2" stroke="#3a3230" stroke-width="1.5"/>
-      <line x1="34" y1="90" x2="32" y2="100" stroke="#3a3230" stroke-width="2"/>
-      <line x1="52" y1="91" x2="54" y2="100" stroke="#3a3230" stroke-width="2"/>
-      <circle cx="32" cy="102" r="4" fill="#3a3230"/>
-      <circle cx="54" cy="102" r="4" fill="#3a3230"/>
+    btn.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 160 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="pixel-sprite">
+      <line class="string" x1="80" y1="0" x2="80" y2="52" stroke="rgba(244,236,216,0.45)" stroke-width="2"/>
+      <g transform="translate(0,52)">
+      ${sprite([
+        '.........C......',
+        '........CC......',
+        'RRR....CCC......',
+        'RRRRRRRRRRRRRR..',
+        'RRRRCCCCCRRRRRR.',
+        'RRRRRRRRRRRRRR..',
+        '...D....D.......',
+        '..DD...DD.......',
+      ], { R: '#c9584a', C: '#eadfc8', D: '#3a2c22' })}
+      </g>
     </svg>`);
     let flying = false;
     btn.addEventListener('click', () => {
@@ -1688,31 +1797,33 @@ function makeToy(toy, room) {
           const dx = e.clientX - (rect.left + rect.width / 2);
           const dy = e.clientY - (rect.top + rect.height * 0.42);
           const len = Math.hypot(dx, dy) || 1;
-          const px = (dx / len) * 1.5, py = (dy / len) * 1.2;
+          const px = Math.round((dx / len) * 1.2) * 3, py = Math.round((dy / len) * 1.2) * 3;
           btn.querySelectorAll('.pupil').forEach(p =>
-            p.style.transform = `translate(${px.toFixed(2)}px, ${py.toFixed(2)}px)`);
+            p.style.transform = `translate(${px}px, ${py}px)`);
         });
       }, { passive: true });
     }
-    btn.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 90 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
-        style="position:absolute;inset:0;width:100%;height:100%" preserveAspectRatio="xMidYMax meet" overflow="visible">
-      <g class="tail"><path d="M14 96 q-12 -8 -8 -20 q10 2 14 14 Z" fill="#e0985a" stroke="#3a3230" stroke-width="2"/></g>
-      <path d="M16 118 q-4 -26 10 -34 q22 -10 34 4 l4 30 q0 4 -4 4 h-40 q-4 0 -4 -4 Z" fill="#e0985a" stroke="#3a3230" stroke-width="2.4"/>
-      <path d="M38 90 q10 -8 22 -2 l4 30 h-22 Z" fill="#f4e8d2" stroke="#3a3230" stroke-width="1.6"/>
-      <rect x="30" y="106" width="9" height="16" rx="4" fill="#f4e8d2" stroke="#3a3230" stroke-width="2"/>
-      <rect x="48" y="106" width="9" height="16" rx="4" fill="#f4e8d2" stroke="#3a3230" stroke-width="2"/>
-      <g>
-        <path d="M28 40 L36 16 L48 34 Z" fill="#e0985a" stroke="#3a3230" stroke-width="2.4"/>
-        <path d="M74 40 L66 16 L54 34 Z" fill="#e0985a" stroke="#3a3230" stroke-width="2.4"/>
-        <path d="M33 36 L37 24 L44 34 Z" fill="#d97f8a" opacity="0.65"/>
-        <path d="M69 36 L65 24 L58 34 Z" fill="#d97f8a" opacity="0.65"/>
-        <ellipse cx="51" cy="52" rx="24" ry="22" fill="#e0985a" stroke="#3a3230" stroke-width="2.4"/>
-        <path d="M40 44 q11 -12 22 0 q4 16 -11 26 q-15 -10 -11 -26 Z" fill="#f4e8d2" stroke="#3a3230" stroke-width="1.4"/>
-        <circle class="pupil" cx="41" cy="50" r="3" fill="#3a3230"/>
-        <circle class="pupil" cx="61" cy="50" r="3" fill="#3a3230"/>
-        <ellipse cx="51" cy="60" rx="4.4" ry="3.4" fill="#3a3230"/>
-        <path d="M46 68 q5 4 10 0" fill="none" stroke="#3a3230" stroke-width="2" stroke-linecap="round"/>
-      </g>
+    btn.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+        class="pixel-sprite" style="position:absolute;inset:0;width:100%;height:100%" preserveAspectRatio="xMidYMax meet" overflow="visible">
+      <g class="tail"><rect x="112" y="88" width="10" height="10" fill="#e0985a"/><rect x="120" y="80" width="10" height="10" fill="#e0985a"/></g>
+      ${sprite([
+        '.O........O.',
+        'OO........OO',
+        'OPO......OPO',
+        'OOOOOOOOOOOO',
+        'OOOOOOOOOOOO',
+        'OOCOCCCCOCOO',
+        'OOOCCCCCCOOO',
+        'OOOCCDDCCOOO',
+        '.OOCCCCCCOO.',
+        '..OOOOOOOO..',
+        '..OCCCCCCO..',
+        '..OCCCCCCO..',
+        '..CC....CC..',
+        '..CC....CC..',
+      ], { O: '#e0985a', C: '#f4e8d2', D: '#3a2c22', P: '#d97f8a' })}
+      <rect class="pupil" x="20" y="50" width="10" height="10" fill="#3a2c22"/>
+      <rect class="pupil" x="90" y="50" width="10" height="10" fill="#3a2c22"/>
     </svg>`);
     let boops = 0;
     btn.addEventListener('click', () => {
@@ -1794,10 +1905,16 @@ function spawnCat(roomData, room) {
   cat.setAttribute('aria-label', 'a cat is visiting today');
   cat.title = 'the cat is visiting today';
   cat.style.cssText = `left:${x}%;top:${y}%;width:${w}%`;
-  cat.innerHTML = `<svg viewBox="0 0 100 56" xmlns="http://www.w3.org/2000/svg">
-    <path d="M14 44 C6 40 4 30 10 24 C16 18 26 16 36 17 C40 10 46 8 50 12 L52 8 L56 13 L61 9 L62 15 C70 17 76 24 76 31 C76 41 66 47 52 48 C36 49 22 48 14 44 Z" fill="#3a3230"/>
-    <path d="M76 31 C84 29 90 33 89 39 C88 44 82 46 76 44" fill="none" stroke="#3a3230" stroke-width="5" stroke-linecap="round"/>
-    <path d="M46 20 C50 22 54 22 58 20" stroke="#57493f" stroke-width="2" fill="none" stroke-linecap="round"/>
+  cat.innerHTML = `<svg viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg" class="pixel-sprite">
+    ${sprite([
+      '.D...D......',
+      '.DDDDD......',
+      '.DGDDGD..DD.',
+      'DDDDDDDD.DD.',
+      'DDDDDDDDDDD.',
+      'DDDDDDDDDD..',
+      '.DD..DD.....',
+    ], { D: '#2c241f', G: '#9db7a5' })}
   </svg>`;
   cat.addEventListener('click', () => {
     cat.classList.remove('stretch'); void cat.offsetWidth; cat.classList.add('stretch');
@@ -1850,10 +1967,10 @@ document.addEventListener('keydown', e => {
    A room where only some things answer feels like a kiosk. Everything
    answers. */
 function rerun(el, cls, ms = 1600) {
-  el.classList.remove(cls);
-  void el.getBoundingClientRect();
-  el.classList.add(cls);
-  setTimeout(() => el.classList.remove(cls), ms);
+  /* effects run on the object's wrapper so the pixel pipeline sees them */
+  const wrap = el && el.id && el.id.startsWith('obj-')
+    ? document.getElementById('wrap-' + el.id.slice(4)) : el;
+  fxTrigger(wrap || el, cls, ms);
 }
 /* ---- tiny sounds -----------------------------------------------------
    All procedural, all quiet. One shared context, created only after a
@@ -2058,7 +2175,7 @@ function renderRoom(roomData, projects) {
     a.setAttribute('aria-label', `${p.name} — ${p.blurb}${p.url ? '' : ' (private project)'}`);
     a.style.cssText = `left:${bl}%;top:${bt}%;width:${bw}%;height:${bh}%`;
     /* the drawn object leans toward whoever is reaching for it */
-    const sceneObj = () => document.getElementById(`obj-${spot.id}`);
+    const sceneObj = () => document.getElementById(`wrap-${spot.id}`);
     const liftOn = () => sceneObj()?.classList.add('lift');
     const liftOff = () => sceneObj()?.classList.remove('lift');
     a.addEventListener('mouseenter', liftOn);
@@ -2412,6 +2529,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 buildScene();
+cacheSceneRefs();
 load();
 loadNotes();
 </script>
