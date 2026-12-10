@@ -7,7 +7,7 @@ on:
       - claude/bedroom-photo-landing-page-g36hdn
       - claude/room-object-repo-mapping-f5qlxk
   schedule:
-    - cron: '23 5 * * *'   # daily refresh of projects-data.json
+    - cron: '23 5 * * 0-6'   # daily at the existing 05:23 UTC time
   workflow_dispatch:
 
 permissions:
@@ -27,48 +27,18 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      # Reads ALL repos (private included) with a fine-grained read-only
-      # PAT stored as the PROJECTS_TOKEN secret, and publishes only the
-      # display fields the page needs. Without the secret this step is a
-      # no-op and the page falls back to the live public api.
-      - name: Build project snapshot
-        env:
-          PROJECTS_TOKEN: ${{ secrets.PROJECTS_TOKEN }}
+      # Only the Room interface and its existing public project index are web assets.
+      - name: Stage static Room files
         run: |
-          python3 - <<'EOF'
-          import datetime, json, os, urllib.request
-          token = os.environ.get('PROJECTS_TOKEN', '').strip()
-          if not token:
-              print('PROJECTS_TOKEN not set; skipping snapshot (page falls back to the public api)')
-              raise SystemExit(0)
-          req = urllib.request.Request(
-              'https://api.github.com/user/repos?visibility=all&affiliation=owner&per_page=100&sort=updated',
-              headers={'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json'})
-          repos = json.load(urllib.request.urlopen(req))
-          out = []
-          for r in repos:
-              if r.get('archived'):
-                  continue
-              name = r['name']
-              out.append({
-                  'name': name,
-                  'description': r.get('description'),
-                  'homepage': r.get('homepage'),
-                  'html_url': r.get('html_url'),
-                  'pushed_at': r.get('pushed_at'),
-                  'topics': r.get('topics') or [],
-                  'private': bool(r.get('private')),
-                  'hosted': os.path.isfile(os.path.join('projects', name, 'index.html')),
-              })
-          snapshot = {'generated_at': datetime.datetime.utcnow().isoformat() + 'Z', 'repos': out}
-          json.dump(snapshot, open('projects-data.json', 'w'), indent=1)
-          print('wrote projects-data.json with %d repos' % len(out))
-          EOF
+          mkdir -p public/room-assets
+          cp index.html room.css room.js pocket.css pocket.js room.webmanifest projects.json og.jpg public/
+          cp room-assets/living-room.webp room-assets/living-room-portrait.webp room-assets/treasures.webp public/room-assets/
+          cp room-assets/corgi-180.png room-assets/corgi-192.png room-assets/corgi-512.png public/room-assets/
       - uses: actions/configure-pages@v5
         with:
           enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: public
       - id: deployment
         uses: actions/deploy-pages@v4
