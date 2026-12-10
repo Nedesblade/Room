@@ -1,0 +1,171 @@
+/* Loose objects and the collection tray */
+#pocket-btn {
+  position: fixed;
+  bottom: max(20px, calc(env(safe-area-inset-bottom) + 9px));
+  right: max(20px, calc(env(safe-area-inset-right) + 10px));
+  z-index: 12;
+  color: #482a13;
+  background: #f8e5ba;
+  border: 1px solid #ffe7b4;
+  box-shadow: 0 2px 0 #7f4b2b, inset 0 0 0 3px #f8e5ba, inset 0 0 0 4px #b16a3444;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+#pocket-btn:hover { background: #fff1cb; }
+#pocket-btn svg { width: 23px; height: 23px; }
+#tip {
+  position: fixed;
+  z-index: 11;
+  bottom: max(22px, calc(env(safe-area-inset-bottom) + 12px));
+  left: 50%;
+  transform: translate(-50%, 7px);
+  max-width: calc(100vw - 290px);
+  text-align: left;
+  width: max-content;
+  color: #fff5e0;
+  font-size: 15px;
+  font-weight: 480;
+  letter-spacing: -.01em;
+  line-height: 1.3;
+  background: #302015e0;
+  padding: 11px 17px;
+  border: 1px solid #ebc99655;
+  border-radius: 22px;
+  opacity: 0;
+  transition: opacity .2s, transform .2s;
+  pointer-events: none;
+}
+#tip.show { opacity: 1; transform: translate(-50%, 0); }
+.treasure {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url(./room-assets/treasures.webp) 0 0 / 300% 300% no-repeat;
+  pointer-events: none;
+  filter: drop-shadow(1px 3px 2px #200e074d);
+}
+#finds { z-index: 6; }
+.loose {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  display: block;
+  transform: translate(-50%,-50%);
+  border: 0;
+  border-radius: 40%;
+  background: transparent;
+  cursor: grab;
+  animation: appear 310ms ease-out;
+}
+.loose .treasure {
+  position: relative;
+  transform: rotate(var(--tilt));
+  filter: drop-shadow(1px 3px 1px #1d0a01a8) drop-shadow(5px 7px 3px #32140040) brightness(calc(1 - var(--night)*.24));
+  transition: translate 150ms ease;
+}
+.loose::before {
+  content: "";
+  position: absolute;
+  inset: 67% 5% 6% 12%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse closest-side, #2a100bb8, transparent);
+  transform: rotate(var(--tilt));
+}
+.loose::after, .loose .treasure::after {
+  content: "";
+  background: #fff7cb;
+  position: absolute;
+  width: 16px;
+  height: 19px;
+  top: -1px;
+  right: 5px;
+  clip-path: polygon(50% 0, 61% 36%, 100% 50%, 62% 63%, 50% 100%, 38% 63%, 0 50%, 38% 36%);
+  animation: twinkle 2.9s ease-in-out infinite var(--wait);
+}
+.loose .treasure::after { width: 8px; height: 11px; right: -1px; top: 18px; animation-delay: calc(var(--wait) + .29s); }
+@keyframes twinkle {
+  0%, 100% { opacity: .62; transform: scale(.7); }
+  30% { opacity: 1; transform: scale(1.1); }
+  70% { opacity: .76; transform: scale(.68); }
+}
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+@media (hover:hover) { .loose:hover .treasure { translate: 0 -5px; } }
+.loose:active .treasure { translate: 0 -4px; }
+.in-flight { position: fixed; z-index: 20; filter: drop-shadow(0 8px 8px #170a0066); }
+.paper {
+  color: #462e1c;
+  background: #f7ebd3;
+  border: 1px solid #ffeac1;
+  border-radius: 17px;
+  width: min(382px, calc(100vw - 32px));
+  max-height: 88dvh;
+  padding: 18px 23px 22px;
+  overflow-y: auto;
+}
+.paper-top { display: flex; align-items: center; justify-content: space-between; }
+.paper h2 { font-size: 26px; line-height: 1.2; letter-spacing: -.045em; font-weight: 660; }
+.close-paper {
+  border: 0;
+  font: 26px/1 system-ui;
+  color: #53361e;
+  background: transparent;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+}
+#pocket-status { color: #735840; font-size: 14px; }
+#fetch-choice {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 7px;
+  font-size: 15px; font-weight: 570; cursor: pointer;
+}
+#fetch-choice[hidden] { display: none; }
+#auto-fetch {
+  appearance: none; -webkit-appearance: none; cursor: pointer; flex: none;
+  width: 42px; height: 25px; border-radius: 16px; padding: 3px;
+  background: #92785d; transition: background-color 150ms;
+}
+#auto-fetch::before {
+  content: ''; display: block; height: 19px; width: 19px; border-radius: 50%;
+  background: #fff7e4; transition: transform 150ms;
+}
+#auto-fetch:checked { background: #406343; }
+#auto-fetch:checked::before { transform: translateX(17px); }
+#auto-fetch:focus-visible { outline: 2px solid #8c5427; outline-offset: 3px; }
+#pocket-btn.fetching::after {
+  content: ''; width: 10px; height: 10px; position: absolute; top: 0; left: 5px;
+  border-radius: 50%; background: #406343; border: 2px solid #ffedc8;
+}
+#fetch-choice:not([hidden]) + #collection { margin-top: 8px; }
+#collection { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 19px 0; }
+#collection button {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.15;
+  color: #a08460;
+  background: #ead7b6;
+  border: 1px solid #b28b5655;
+  border-radius: 10px;
+  font-size: 22px;
+  font-weight: 600;
+}
+#collection .treasure { height: 87%; width: auto; aspect-ratio: 1; }
+#collection button:disabled { cursor: default; opacity: .72; }
+#collection [aria-pressed="true"] { background: #ffefc5; border-color: #945421; box-shadow: inset 0 0 0 1px #945421; }
+#description { min-height: 62px; font-size: 15px; line-height: 1.4; }
+#description strong { display: block; font-size: 18px; font-weight: 640; letter-spacing: -.02em; margin-bottom: 3px; }
+#description p { color: #6b4b33; }
+.paper-action { background: #56361f; color: #fff1d3; border: 0; border-radius: 8px; font-weight: 550; font-size: 15px; width: 100%; padding: 12px; margin-top: 16px; }
+@media (max-width: 585px) {
+  #pocket-btn { right: 14px; padding-inline: 15px; }
+  #tip { left: 14px; padding: 11px 14px; font-size: 13.5px; max-width: calc(100vw - 138px); }
+  #tip, #tip.show { transform: none; }
+}
+@media (max-height: 480px) and (orientation:landscape) {
+  .paper { width: min(630px, 89vw); display: none; }
+  .paper[open] { display: grid; grid-template-columns: minmax(160px, 42%) auto; gap: 6px 20px; align-items: start; }
+  .paper-top, #pocket-status, #fetch-choice, #description, .paper-action { grid-column: 2; }
+  #collection { grid-row: 1 / span 5; grid-column: 1; margin: 0; align-self: center; }
+  #fetch-choice { margin-top: 0; }
+  #fetch-choice:not([hidden]) + #collection, .paper-action { margin-top: 2px; }
+  #tip { font-size: 13px; padding: 9px 13px; }
+}
