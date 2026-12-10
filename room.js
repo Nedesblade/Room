@@ -1250,34 +1250,23 @@ async function loadPins() {
   } catch { return {}; }
 }
 
-/* projects-data.json is a build-time snapshot written by the deploy
-   workflow with a private token, so private repos can appear too. When
-   it's absent the page falls back to github's live public api. */
-async function fetchSnapshot() {
+/* Only the public API can add projects to the static, public pins file. */
+async function publicProjects() {
   try {
-    const r = await fetch('projects-data.json', { cache: 'no-cache', signal: AbortSignal.timeout(4500) });
-    if (!r.ok) return null;
-    const data = await r.json();
-    return Array.isArray(data.repos) && data.repos.length ? data.repos : null;
-  } catch { return null; }
+    const response = await fetch(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated&type=owner`,
+      { credentials:'omit', signal: AbortSignal.timeout(4500) });
+    if (response.ok) return await response.json();
+  } catch { /* The pinned projects are still available. */ }
+  return [];
 }
 
-
-
 async function load() {
-  let [pins, repos] = await Promise.all([loadPins(),fetchSnapshot()]);
-  if (!repos) {
-    try {
-      const response = await fetch(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated&type=owner`,
-        { signal: AbortSignal.timeout(4500) });
-      if (response.ok) repos = await response.json();
-    } catch { /* The pinned projects are still available. */ }
-  }
+  const [pins,repos] = await Promise.all([loadPins(),publicProjects()]);
   const validSpot = id => living.spots.some(s=>s.id===id);
   const catalog = new Map();
   for(const item of Array.isArray(repos)?repos:[]) {
     const name = item.name.toLowerCase();
-    if (item.archived || pins[name]?.spot==='hide') continue;
+    if (item.archived || item.private || pins[name]?.spot==='hide') continue;
     if ((item.topics || []).includes('room') || Object.hasOwn(pins,name)) catalog.set(name,item);
   }
   for(const [name,pin] of Object.entries(pins)) {
@@ -1287,7 +1276,7 @@ async function load() {
   }
   const projects = Array.from(catalog,([name,x])=>{
     const pin = pins[name] || {};
-    const target = pin.url || x.homepage || (x.hosted ? `projects/${encodeURIComponent(x.name)}/` : !x.private && x.html_url);
+    const target = pin.url || x.homepage || (!x.private && x.html_url);
     let url = null;
     if (target) {
       try {
